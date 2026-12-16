@@ -75,6 +75,12 @@ export default function BounceBackPage() {
             route: "/bounce-back",
             serviceType: "Material reuse and donation",
             audience: "Teachers, schools, animal shelters, and assisted living centers",
+            // Matches the "Where do you deliver tennis balls?" answer below.
+            areas: [
+              "San Francisco Bay Area, California",
+              "San Diego, California",
+              "College Station, Texas",
+            ],
           }),
         ]}
       />

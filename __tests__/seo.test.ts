@@ -491,6 +491,24 @@ describe("programme structured data", () => {
     expect(service.url).toBe(absoluteUrl("/bounce-back/"));
   });
 
+  it("serves the Bay Area by default and lists chapter areas only when given", () => {
+    expect(service.areaServed.map((a) => a.name)).toEqual([
+      "San Francisco Bay Area, California",
+    ]);
+    const withChapters = programServiceSchema({
+      name: "Bounce Back",
+      description: "Free repurposed tennis balls for classroom chair legs.",
+      route: "/bounce-back",
+      serviceType: "Material reuse and donation",
+      audience: "Teachers and schools",
+      areas: ["San Francisco Bay Area, California", "San Diego, California"],
+    });
+    expect(withChapters.areaServed).toEqual([
+      { "@type": "AdministrativeArea", name: "San Francisco Bay Area, California" },
+      { "@type": "AdministrativeArea", name: "San Diego, California" },
+    ]);
+  });
+
   it("lists the three programmes in order with resolvable URLs", () => {
     const list = programListSchema([
       { title: "A", blurb: "a", href: "/bounce-back" },
