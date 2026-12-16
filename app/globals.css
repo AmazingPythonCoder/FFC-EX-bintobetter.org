@@ -120,6 +120,15 @@
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 
+/* In-page links ("Explore Our Projects" → #programs, Donate → #impact, Get
+   Involved → #ways) glide to their section instead of jumping, and land below
+   the sticky nav (h-16, shrinking to h-14 on scroll) rather than under it.
+   The reduced-motion block below turns the glide off. */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 4.5rem;
+}
+
 ::selection {
   background: var(--court);
   color: var(--ink);
@@ -257,6 +266,9 @@ h1, h2, h3, h4 {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;

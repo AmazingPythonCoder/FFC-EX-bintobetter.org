@@ -79,8 +79,13 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
+    // data-scroll-behavior: globals.css makes in-page anchor links scroll
+    // smoothly; this tells Next 16 to switch that off during route changes,
+    // so moving between pages still starts at the top instantly rather than
+    // gliding up from wherever the last page was scrolled to.
     <html
       lang="en"
+      data-scroll-behavior="smooth"
       className={cn(hanken.variable, dmMono.variable, geist.variable, "font-sans")}
     >
       <body>
