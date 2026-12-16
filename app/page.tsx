@@ -59,14 +59,14 @@ export const metadata: Metadata = pageMetadata({
 const missionPhotos = [
   {
     src: "/bounce-back-logos/page-30-xref-120.webp",
-    alt: "Repurposed tennis balls ready for donation",
+    alt: "Two volunteers fitting cut tennis balls onto the legs of a classroom chair",
     span: "col-span-1 row-span-1",
     sizes: "(max-width: 1024px) 45vw, 18vw",
     position: "object-top",
   },
   {
     src: "/bounce-back-logos/page-31-xref-123.webp",
-    alt: "Loading collected materials at a community collection drive",
+    alt: "A volunteer emptying boxes of used tennis balls into collection bags beside a loaded car",
     span: "col-span-1 row-span-2",
     sizes: "(max-width: 1024px) 45vw, 18vw",
     position: "object-top",
@@ -80,7 +80,7 @@ const missionPhotos = [
   },
   {
     src: "/bounce-back-logos/page-29-xref-117.webp",
-    alt: "Sorting and preparing collected tennis balls for reuse",
+    alt: "Two volunteers and a teacher holding up a bag of tennis balls delivered to his classroom",
     span: "col-span-2 row-span-1",
     sizes: "(max-width: 1024px) 92vw, 38vw",
     position: "object-top",
