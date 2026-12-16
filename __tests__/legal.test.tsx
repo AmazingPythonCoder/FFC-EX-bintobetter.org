@@ -89,6 +89,10 @@ describe("legal pages", () => {
         } else if (/\.(tsx?|css|html|js|mjs)$/.test(entry.name)) {
           // The policy text itself names the trackers it disclaims.
           if (full.endsWith(path.join("content", "legal.ts"))) continue;
+          // The one sanctioned frame: Instagram posts, created only after the
+          // visitor clicks, which the policy discloses. Its click-to-load
+          // behaviour is pinned in instagram.test.tsx.
+          if (full.endsWith(path.join("components", "ui", "InstagramEmbeds.tsx"))) continue;
           check(full);
         }
       }
