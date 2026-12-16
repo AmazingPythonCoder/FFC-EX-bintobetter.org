@@ -30,11 +30,18 @@ export function Footer() {
           </p>
         </div>
 
-        {/* Explore */}
+        {/* Explore.
+            The column headings are <h2>, not the <h4> they used to be. The
+            footer is a top-level landmark, a sibling of <main> rather than a
+            subsection of whatever the page's last <h2> was, so its headings sit
+            at the same level as the page's own sections. An <h4> here skipped
+            a level on every page; screen-reader users moving by heading read
+            that as content missing in between. The look is set entirely by the
+            classes, so the change is invisible. */}
         <div>
-          <h4 className="font-mono text-xs font-medium uppercase tracking-[0.12em] text-sage mb-4">
+          <h2 className="font-mono text-xs font-medium uppercase tracking-[0.12em] text-sage mb-4">
             Explore
-          </h4>
+          </h2>
           <ul className="space-y-2 text-sm text-paper/70">
             {[
               ...navLinks,
@@ -56,9 +63,9 @@ export function Footer() {
 
         {/* Contact */}
         <div>
-          <h4 className="font-mono text-xs font-medium uppercase tracking-[0.12em] text-sage mb-4">
+          <h2 className="font-mono text-xs font-medium uppercase tracking-[0.12em] text-sage mb-4">
             Contact
-          </h4>
+          </h2>
           <ul className="space-y-2 text-sm text-paper/70">
             <li>
               <a

@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import { describe, it, expect } from "vitest";
 import { Footer } from "@/components/layout/Footer";
 
@@ -46,6 +46,16 @@ describe("Footer", () => {
     expect(
       landmark.querySelectorAll('a[href="/privacy-policy"], a[href="/terms-of-service"]')
     ).toHaveLength(2);
+  });
+
+  // The footer follows every page's <main>, whose sections are <h2>s. Column
+  // headings below that level skip a step in the outline on every page.
+  it("heads its columns at h2 so the page outline does not skip a level", () => {
+    render(<Footer />);
+    const footer = screen.getByRole("contentinfo");
+    const headings = within(footer).getAllByRole("heading");
+    expect(headings.map((h) => h.textContent?.trim())).toEqual(["Explore", "Contact"]);
+    for (const h of headings) expect(h.tagName).toBe("H2");
   });
 
   // Donations run through PledgeIt, whose checkout names the payment
