@@ -98,7 +98,7 @@ export function Footer() {
         /privacy-policy and /terms-of-service — see post-deploy-smoke.yml.
       */}
       <div className="border-t border-paper/10 px-6 py-6">
-        <div className="mx-auto flex max-w-6xl flex-col items-center gap-4 text-center font-mono text-xs tracking-wide text-paper/40">
+        <div className="mx-auto flex max-w-6xl flex-col items-center gap-4 text-center font-mono text-xs tracking-wide text-paper/60">
           <ul className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
             {[
               { label: "Privacy Policy", href: "/privacy-policy" },
