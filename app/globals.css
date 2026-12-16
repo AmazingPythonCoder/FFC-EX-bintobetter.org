@@ -324,6 +324,19 @@ h1, h2, h3, h4 {
   * {
     @apply border-border outline-ring/50;
   }
+  /* A focus ring every element gets for free. The rule above (shadcn's base)
+     tints the browser's default ring to `--ring` at 50%, a light grey that
+     lands at about 1.5:1 on paper and 2.6:1 on canvas. Anything without its
+     own `focus-visible:outline-*` classes (the mobile menu links, the logo
+     link, a few inline links) was left with a ring keyboard users could barely
+     see. `currentColor` is the element's own text colour, which already has
+     to contrast with whatever it sits on, so the ring is legible on light and
+     dark bands alike. Components that set their own outline colour still win:
+     utilities are a later layer than base. */
+  :focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
   body {
     @apply bg-background text-foreground;
   }
