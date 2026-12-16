@@ -10,7 +10,7 @@ import {
   techToTreasureFaq,
   techToTreasureFaqSchema,
 } from "@/content/tech-to-treasure-faq";
-import Image from "next/image";
+import { PhotoGrid } from "@/components/ui/PhotoGrid";
 import { Nav } from "@/components/layout/Nav";
 import { Footer } from "@/components/layout/Footer";
 import { Section } from "@/components/ui/Section";
@@ -681,23 +681,7 @@ export default function TechToTreasurePage() {
                 View full album
               </a>
             </div>
-            <div className="grid grid-cols-2 gap-4 sm:grid-cols-3">
-              {workshopPhotos.map((photo) => (
-                <div
-                  key={photo.src}
-                  className="aspect-[4/3] overflow-hidden border border-paper/15"
-                >
-                  <Image
-                    src={photo.src}
-                    alt={photo.alt}
-                    width={1200}
-                    height={900}
-                    sizes="(min-width: 640px) 33vw, 50vw"
-                    className="h-full w-full object-cover"
-                  />
-                </div>
-              ))}
-            </div>
+            <PhotoGrid photos={workshopPhotos} aspect="landscape" tone="dark" />
           </div>
         </Reveal>
       </Section>
