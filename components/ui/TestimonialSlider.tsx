@@ -133,17 +133,30 @@ export function TestimonialSlider({ items }: TestimonialSliderProps) {
           </svg>
         </button>
 
-        <div className="flex gap-2">
+        {/* Each dot is a 24x24 button with the visible bar drawn inside it.
+            The buttons used to BE the bars: 6px tall, 6px wide (24px when
+            current), 8px apart — far under the 24x24 CSS px minimum target
+            of WCAG 2.5.8, and too close together for the spacing exception,
+            so on a phone a tap easily landed on the neighbouring dot. Sized
+            this way the buttons sit edge to edge with no gap, which puts the
+            dots' centres exactly 24px apart; the bar look is unchanged. */}
+        <div className="flex">
           {items.map((_, i) => (
             <button
               key={i}
+              type="button"
               onClick={() => goTo(i)}
               aria-label={`Go to testimonial ${i + 1}`}
               aria-current={i === current ? "true" : undefined}
-              className={`h-1.5 rounded-[2px] transition-[width,background-color] duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-court hover:bg-ink/40 ${
-                i === current ? "w-6 bg-court" : "w-1.5 bg-ink/20"
-              }`}
-            />
+              className="group/dot flex size-6 items-center justify-center rounded-[3px] focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-court"
+            >
+              <span
+                aria-hidden="true"
+                className={`block h-1.5 rounded-[2px] transition-[width,background-color] duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] ${
+                  i === current ? "w-6 bg-court" : "w-1.5 bg-ink/20 group-hover/dot:bg-ink/40"
+                }`}
+              />
+            </button>
           ))}
         </div>
 
