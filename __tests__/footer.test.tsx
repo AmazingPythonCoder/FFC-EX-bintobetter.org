@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import { describe, it, expect } from "vitest";
 import { Footer } from "@/components/layout/Footer";
 
@@ -54,5 +54,10 @@ describe("Footer", () => {
   it("claims no sponsoring entity or tax ID", () => {
     const { container } = render(<Footer />);
     expect(container.textContent).not.toMatch(/EIN|501\(c\)|fiscally sponsored/i);
+  });
+  it("lists the Awards page exactly once now that it is a nav tab", () => {
+    render(<Footer />);
+    const footer = screen.getByRole("contentinfo");
+    expect(within(footer).getAllByRole("link", { name: "Awards" })).toHaveLength(1);
   });
 });
