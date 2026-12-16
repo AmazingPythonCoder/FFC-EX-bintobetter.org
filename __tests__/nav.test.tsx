@@ -18,14 +18,15 @@ describe("Nav", () => {
   });
 
   /**
-   * The order is the org's, not an implementation detail: Programs, Team, Get
-   * Involved, Partners, with Donate last. It has been asked for explicitly
+   * The order is the org's, not an implementation detail: Programs, Team,
+   * Awards, Get Involved, Partners, with Donate last. It has been asked for explicitly
    * once already, so it is pinned here rather than left to whoever next appends
    * an entry to the array.
    */
-  it("orders the tabs Programs, Team, Get Involved, Partners", () => {
+  it("orders the tabs Programs, Team, Awards, Get Involved, Partners", () => {
     expect(navLinks.map((l) => l.label)).toEqual([
       "Team",
+      "Awards",
       "Get Involved",
       "Partners",
     ]);
@@ -35,10 +36,18 @@ describe("Nav", () => {
       .getAllByRole("link")
       .map((link) => link.textContent?.trim())
       .filter((label): label is string =>
-        ["Team", "Get Involved", "Partners", "Donate"].includes(label ?? "")
+        ["Team", "Awards", "Get Involved", "Partners", "Donate"].includes(label ?? "")
       );
 
-    expect(labels).toEqual(["Team", "Get Involved", "Partners", "Donate"]);
+    expect(labels).toEqual(["Team", "Awards", "Get Involved", "Partners", "Donate"]);
+  });
+
+  it("links the Awards tab to the recognition page", () => {
+    render(<Nav />);
+    expect(within(desktopNav()).getByRole("link", { name: "Awards" })).toHaveAttribute(
+      "href",
+      "/achievements"
+    );
   });
 
   it("lists the three programs", () => {
