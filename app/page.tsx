@@ -18,6 +18,8 @@ import { DotPattern } from "@/components/ui/dot-pattern";
 import { Globe } from "@/components/ui/globe";
 import { ArrowRight } from "@/components/ui/icons";
 import { TestimonialSlider } from "@/components/ui/TestimonialSlider";
+import { InstagramEmbeds } from "@/components/ui/InstagramEmbeds";
+import { instagramPosts } from "@/content/instagram";
 import { Highlighter } from "@/components/ui/highlighter"
 import { site, pageMetadata } from "@/content/site";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -414,6 +416,22 @@ export default function Home() {
               <TestimonialSlider items={testimonials} />
             </div>
           </div>
+        </Reveal>
+      </Section>
+
+      {/* ── Instagram ─────────────────────────────────────────── */}
+      <Section id="instagram" className="border-t border-ink/10 bg-paper">
+        <Reveal>
+          <SectionHeading
+            eyebrow="Follow Along"
+            title="From Our Instagram"
+            subtitle="Awards, workshops, cleanups, and new chapters, as they happen."
+            tone="light"
+            align="left"
+          />
+        </Reveal>
+        <Reveal delay={80}>
+          <InstagramEmbeds posts={instagramPosts} />
         </Reveal>
       </Section>
 
