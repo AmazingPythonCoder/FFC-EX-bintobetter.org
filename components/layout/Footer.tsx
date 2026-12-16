@@ -39,7 +39,6 @@ export function Footer() {
             {[
               ...navLinks,
               ...programLinks,
-              { label: "Awards", href: "/achievements" },
               { label: "Donate", href: "/donate" },
             ].map((l) => (
               <li key={l.href}>
