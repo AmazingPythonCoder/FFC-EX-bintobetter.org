@@ -118,6 +118,27 @@ export default function EcoFilamentPage() {
                 Join Discord, 13+
               </DiscordButton>
             </div>
+
+            {/* In-copy links to the sibling programmes and to chapters, with
+                link text that names what is on the other end. This page had no
+                route to either, so a visitor (or crawler) arriving here from a
+                plastic-recycling search reached the rest of the site only
+                through the nav. */}
+            <p className="mt-8 text-sm leading-relaxed text-ink/65">
+              Eco-Filament is one of three Bin to Better programs, alongside{" "}
+              <Link href="/bounce-back" className="text-ink underline underline-offset-4 hover:text-sage focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink">
+                Bounce Back tennis-ball reuse for classrooms
+              </Link>{" "}
+              and{" "}
+              <Link href="/tech-to-treasure" className="text-ink underline underline-offset-4 hover:text-sage focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink">
+                Tech to Treasure e-waste workshops
+              </Link>
+              . Want to run cleanups where you live?{" "}
+              <Link href="/chapter" className="text-ink underline underline-offset-4 hover:text-sage focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink">
+                Start a Bin to Better chapter
+              </Link>
+              .
+            </p>
           </div>
         </Reveal>
       </Section>
