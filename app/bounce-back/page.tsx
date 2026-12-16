@@ -23,7 +23,7 @@ export const metadata: Metadata = pageMetadata({
     "Teachers can request free repurposed tennis balls for chair legs — quieter classrooms, protected floors. Over 74,000 balls repurposed for schools and shelters.",
   image: "/og/bounce-back.jpg",
   imageAlt:
-    "A Bin to Better volunteer handing a box of repurposed tennis balls to a teacher",
+    "A Bin to Better volunteer and a teacher in front of the Grimmer Elementary welcome banner",
 });
 
 const whatWeDo = [
