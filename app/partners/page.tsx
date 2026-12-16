@@ -72,9 +72,14 @@ export default function Partners() {
                 className="flex flex-col items-center justify-between gap-4 border border-ink/10 bg-paper p-5 rounded-[3px]"
               >
                 <div className="flex h-24 items-center justify-center">
+                  {/* Empty alt in both cases. A named logo has its name printed
+                      right underneath, so alt text repeating it made screen
+                      readers say every partner twice in a row; an unnamed
+                      one is decorative until it is identified (see
+                      content/partners.ts). */}
                   <Image
                     src={logo.src}
-                    alt={logo.name ?? ""}
+                    alt=""
                     width={200}
                     height={100}
                     className="max-h-24 w-auto object-contain"
@@ -105,11 +110,13 @@ export default function Partners() {
         {corporatePartners.map((partner, i) => (
           <Reveal key={partner.name} delay={i * 100}>
             <div className="mt-6 flex flex-col gap-10 border border-ink/10 rounded-[3px] p-8 md:flex-row md:items-center">
-              {/* Logo — large and prominent */}
+              {/* Logo — large and prominent. Empty alt: the heading beside it
+                  names the partner, and the logo adds nothing a screen reader
+                  user does not hear from that heading a moment later. */}
               <div className="flex shrink-0 items-center justify-center md:w-80">
                 <Image
                   src={partner.logo}
-                  alt={partner.name}
+                  alt=""
                   width={360}
                   height={200}
                   className="max-w-full object-contain"
