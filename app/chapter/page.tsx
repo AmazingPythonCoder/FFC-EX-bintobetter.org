@@ -18,6 +18,38 @@ export const metadata: Metadata = pageMetadata({
     "Students and parents gathered around a table as a volunteer shows them parts at a Tech to Treasure workshop",
 });
 
+// The three things an applicant has to square away, in the order they come up.
+// They were three identical boxes in a row, which read as parallel options
+// rather than as a sequence; numbering them and putting them on their own band
+// lets the hero stay about the ask and the steps read as steps.
+const steps = [
+  {
+    title: "Eligibility",
+    body: "Students should have guardian or school-advisor support when required locally.",
+  },
+  {
+    title: "Commitment",
+    body: "Chapters coordinate projects, report impact, follow logo/name rules, and communicate monthly during active periods.",
+  },
+  {
+    title: "Application",
+    body: "The Google Form asks about location, team, program interests, advisor support, and expected launch timeline.",
+  },
+];
+
+// What a new chapter gets from us. Previously the tail of the hero paragraph;
+// as a list it is something an applicant can scan.
+const support = [
+  "Onboarding",
+  "Templates",
+  "Impact tracking",
+  "Partner outreach materials",
+  "Regular check-ins",
+];
+
+const applyButtonClass =
+  "inline-flex items-center rounded-[3px] bg-court px-5 py-2.5 text-sm font-medium text-ink shadow-[0_1px_2px_rgba(0,0,0,0.08)] transition-[transform,box-shadow,filter] duration-200 ease-[var(--ease-out-hover)] hover:-translate-y-[1px] hover:brightness-95 hover:shadow-[0_6px_14px_-4px_rgba(0,0,0,0.18)] active:translate-y-[1px] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2";
+
 export default function Chapter() {
   return (
     <>
@@ -40,53 +72,114 @@ export default function Chapter() {
           <p className="mt-5 max-w-2xl text-base sm:text-lg text-paper/70 leading-relaxed">
             Want to bring Bin to Better to your own community? Become a Chapter
             Director and lead local collection drives, workshops, and outreach.
-            We&apos;ll help you get started with onboarding, templates, impact
-            tracking, partner outreach materials, and regular check-ins.
-          </p>
-          <div className="mt-8 grid gap-4 md:grid-cols-3">
-            {[
-              {
-                title: "Eligibility",
-                body: "Students should have guardian or school-advisor support when required locally.",
-              },
-              {
-                title: "Commitment",
-                body: "Chapters coordinate projects, report impact, follow logo/name rules, and communicate monthly during active periods.",
-              },
-              {
-                title: "Application",
-                body: "The Google Form asks about location, team, program interests, advisor support, and expected launch timeline.",
-              },
-            ].map((item) => (
-              <div key={item.title} className="border border-paper/15 p-5">
-                <h2 className="font-display text-xl font-bold text-paper">
-                  {item.title}
-                </h2>
-                <p className="mt-2 text-sm leading-relaxed text-paper/65">
-                  {item.body}
-                </p>
-              </div>
-            ))}
-          </div>
-          <p className="mt-6 max-w-2xl text-sm leading-relaxed text-paper/55">
-            Applications are currently open. Reviews are handled by the Bin to
-            Better leadership team. If you cannot use Google Forms, email us at{" "}
-            <a
-              href="mailto:outreach@bintobetter.org"
-              className="text-paper underline underline-offset-4 hover:text-court focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-court"
-            >
-              outreach@bintobetter.org
-            </a>
-            .
           </p>
           <div className="mt-8">
             <FormGate
               href="https://forms.gle/uYgLC6x7NCxwbada9"
               what="the chapter application"
-              className="inline-flex items-center rounded-[3px] bg-court px-5 py-2.5 text-sm font-medium text-ink shadow-[0_1px_2px_rgba(0,0,0,0.08)] transition-[transform,box-shadow,filter] duration-200 ease-[var(--ease-out-hover)] hover:-translate-y-[1px] hover:brightness-95 hover:shadow-[0_6px_14px_-4px_rgba(0,0,0,0.18)] active:translate-y-[1px] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-paper"
+              className={`${applyButtonClass} focus-visible:outline-paper`}
             >
               Apply to lead a chapter
             </FormGate>
+          </div>
+        </Reveal>
+      </Section>
+
+      <Section className="bg-paper">
+        <div className="grid gap-12 lg:grid-cols-[1.4fr_0.6fr] lg:gap-16">
+          <div>
+            <Reveal>
+              <div className="mb-3 flex items-center gap-3">
+                <span className="h-px w-6 shrink-0 bg-sage" aria-hidden="true" />
+                <p className="font-mono text-xs font-medium uppercase tracking-[0.12em] text-sage">
+                  Before you apply
+                </p>
+              </div>
+              <h2 className="font-display text-[clamp(1.75rem,3vw,2.5rem)] font-bold leading-tight tracking-tight text-ink">
+                Three things to have in place
+              </h2>
+            </Reveal>
+
+            <ol className="mt-8 grid gap-px overflow-hidden rounded-md border border-ink/10 bg-ink/10 md:grid-cols-3">
+              {steps.map((step, i) => (
+                <li key={step.title} className="h-full">
+                  <Reveal delay={i * 70} className="h-full">
+                    <div className="flex h-full flex-col bg-paper p-6">
+                      <span
+                        className="font-mono text-xs font-medium tabular-nums text-sage"
+                        aria-hidden="true"
+                      >
+                        {String(i + 1).padStart(2, "0")}
+                      </span>
+                      <h3 className="mt-3 font-display text-xl font-bold text-ink">
+                        {step.title}
+                      </h3>
+                      <p className="mt-2 text-sm leading-relaxed text-ink/65">
+                        {step.body}
+                      </p>
+                    </div>
+                  </Reveal>
+                </li>
+              ))}
+            </ol>
+          </div>
+
+          {/* Bottom-aligned so the panel lines up with the step row rather
+              than with the heading above it. */}
+          <Reveal delay={120} className="lg:self-end">
+            <aside className="rounded-md border-l-2 border-l-court bg-ink/[0.03] p-6">
+              <h2 className="font-mono text-xs font-medium uppercase tracking-[0.12em] text-sage">
+                What we provide
+              </h2>
+              <ul className="mt-4 space-y-3">
+                {support.map((item) => (
+                  <li key={item} className="flex items-start gap-3 text-sm text-ink/80">
+                    <svg
+                      aria-hidden="true"
+                      width="16"
+                      height="16"
+                      viewBox="0 0 16 16"
+                      fill="none"
+                      className="mt-0.5 shrink-0 text-sage"
+                    >
+                      <path
+                        d="M2.5 8.5L6.5 12.5L13.5 4"
+                        stroke="currentColor"
+                        strokeWidth="1.5"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </aside>
+          </Reveal>
+        </div>
+
+        <Reveal delay={160}>
+          <div className="mt-14 flex flex-col gap-6 border-t border-ink/10 pt-8 sm:flex-row sm:items-center sm:justify-between">
+            <p className="max-w-2xl text-sm leading-relaxed text-ink/60">
+              Applications are currently open. Reviews are handled by the Bin to
+              Better leadership team. If you cannot use Google Forms, email us at{" "}
+              <a
+                href="mailto:outreach@bintobetter.org"
+                className="text-ink underline underline-offset-4 hover:text-canvas focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+              >
+                outreach@bintobetter.org
+              </a>
+              .
+            </p>
+            <div className="shrink-0">
+              <FormGate
+                href="https://forms.gle/uYgLC6x7NCxwbada9"
+                what="the chapter application"
+                className={`${applyButtonClass} focus-visible:outline-ink`}
+              >
+                Apply to lead a chapter
+              </FormGate>
+            </div>
           </div>
         </Reveal>
       </Section>
