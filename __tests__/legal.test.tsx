@@ -73,8 +73,9 @@ describe("legal pages", () => {
     // tripwire watches — it is the most likely place for a tracker to appear
     // and go unnoticed. next.config.ts is watched for the same reason.
     const roots = ["app", "components", "content", "lib", "public"];
-    const banned =
-      /googletagmanager|google-analytics|gtag\(|clarity\.ms|connect\.facebook\.net|fbq\(|<iframe|document\.cookie|localStorage|sessionStorage/i;
+    const trackers =
+      /googletagmanager|google-analytics|gtag\(|clarity\.ms|connect\.facebook\.net|fbq\(|document\.cookie|localStorage|sessionStorage/i;
+    const frames = /<iframe/i;
 
     const offenders: string[] = [];
     // The one sanctioned frame: Instagram posts, created only after the
@@ -83,9 +84,9 @@ describe("legal pages", () => {
     // Its click-to-load behaviour is pinned in instagram.test.tsx.
     const frameAllowed = path.join("components", "ui", "InstagramEmbeds.tsx");
     const check = (full: string) => {
-      let src = fs.readFileSync(full, "utf8");
-      if (full.endsWith(frameAllowed)) src = src.replace(/<iframe/gi, "");
-      if (banned.test(src)) offenders.push(full);
+      const src = fs.readFileSync(full, "utf8");
+      const frameOk = full.endsWith(frameAllowed);
+      if (trackers.test(src) || (!frameOk && frames.test(src))) offenders.push(full);
     };
     const walk = (dir: string) => {
       for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
