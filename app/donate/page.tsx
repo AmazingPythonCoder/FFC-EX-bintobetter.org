@@ -3,6 +3,7 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { breadcrumbSchema } from "@/content/structured-data";
 import { Nav } from "@/components/layout/Nav";
 import { Footer } from "@/components/layout/Footer";
+import { BackToTop } from "@/components/ui/BackToTop";
 import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Card } from "@/components/ui/Card";
@@ -256,6 +257,7 @@ export default function Donate() {
             </Reveal>
           </div>
         </Section>
+        <BackToTop />
       </main>
 
       <Footer />
