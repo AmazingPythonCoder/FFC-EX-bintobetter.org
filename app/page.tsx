@@ -340,21 +340,25 @@ export default function Home() {
           <Reveal delay={60}>
             <Card tone="light" className="h-full">
               <p className="font-mono text-xs font-medium uppercase tracking-[0.12em] text-sage">
-                Award
+                Latest award
               </p>
-              <h3 className="mt-3 font-display text-2xl font-bold text-ink">
-                2026 CRRA Outstanding School Recycling Program Award
+              <h3 className="mt-3 font-display text-2xl font-bold text-ink text-balance">
+                2026 UNA-USA East Bay Global Citizen Award
               </h3>
               <p className="mt-3 text-sm leading-relaxed text-ink/65">
-                Presented by the California Resource Recovery Association
-                (CRRA), recognizing student-led reuse, recycling, and community
-                education work.
+                The first high school nonprofit ever to receive it, selected
+                from more than 800 nonprofits across the award&apos;s 21-year
+                history.
+              </p>
+              <p className="mt-3 text-sm leading-relaxed text-ink/65">
+                Also in 2026: the CRRA Outstanding School Recycling Program
+                Award and a letter of recognition from the White House.
               </p>
               <Link
                 href="/achievements"
                 className="mt-5 inline-flex font-mono text-xs font-medium uppercase tracking-[0.12em] text-sage underline underline-offset-4 transition-colors hover:text-canvas focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
               >
-                View Awards
+                View all awards
               </Link>
             </Card>
           </Reveal>

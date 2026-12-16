@@ -367,7 +367,7 @@ export const upcomingEvents: {
  * quietly fell months behind the timeline. It now reads from here, so adding an
  * entry to `impactTimeline` is the only step.
  *
- * Awards are excluded: the homepage already gives the CRRA award its own card
+ * Awards are excluded: the homepage already gives the latest award its own card
  * beside this list, and repeating it there wastes one of the slots.
  */
 export function recentImpact(count = 6) {
