@@ -186,6 +186,29 @@ export default function BounceBackPage() {
               </div>
             </Reveal>
 
+            {/* The NBC Bay Area report is about this programme, but it was
+                only reachable from /achievements, which nothing on this page
+                linked to. The sibling programmes had no in-content link
+                either. Link text names the destination, so it still makes
+                sense read out of context. */}
+            <Reveal delay={240}>
+              <p className="text-paper/70 leading-relaxed">
+                NBC Bay Area featured Bounce Back in September 2026:{" "}
+                <Link href="/achievements" className="text-court underline-offset-2 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-court">
+                  see the NBC Bay Area feature and our awards
+                </Link>
+                . Bounce Back is one of three Bin to Better programs, with{" "}
+                <Link href="/tech-to-treasure" className="text-court underline-offset-2 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-court">
+                  Tech to Treasure e-waste workshops
+                </Link>{" "}
+                and{" "}
+                <Link href="/eco-filament" className="text-court underline-offset-2 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-court">
+                  Eco-Filament plastic recycling
+                </Link>
+                .
+              </p>
+            </Reveal>
+
             <Reveal delay={280}>
               <EmailActions
                 tone="dark"
