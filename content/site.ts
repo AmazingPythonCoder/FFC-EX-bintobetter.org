@@ -14,7 +14,7 @@ export const site = {
     "Turning waste into opportunity. One item at a time, one community at a time.",
   email: "outreach@bintobetter.org",
   instagram: "https://www.instagram.com/_bintobetter",
-  linkedin: "https://www.linkedin.com/company/bin-to-better/posts/?feedView=all",
+  linkedin: "https://www.linkedin.com/company/bin-to-better1/",
 };
 
 /**
