@@ -97,21 +97,29 @@ export default function OfficersAndTeam() {
                 {group.members.map((m) => (
                   <Reveal key={`${group.category}-${m.name}`} delay={80} className="h-full">
                     <div
-                      className={`flex h-full flex-col items-start border p-5 rounded-[3px] ${
+                      className={`group flex h-full flex-col items-start border p-5 rounded-[3px] transition-[transform,border-color,box-shadow] duration-300 ease-[var(--ease-out-hover)] hover:-translate-y-[3px] ${
                         isDark
-                          ? "border-paper/15 bg-canvas/40"
-                          : "border-ink/10 bg-paper"
+                          ? "border-paper/15 bg-canvas/40 hover:border-court/50 hover:shadow-[var(--shadow-glow)]"
+                          : "border-ink/10 bg-paper hover:border-ink/25 hover:shadow-[0_10px_28px_-12px_rgba(0,0,0,0.18)]"
                       }`}
                     >
-                      {/* Large circular photo (initials fallback when no photo) */}
-                      <div className="relative mb-5 aspect-square w-full max-w-40 overflow-hidden rounded-full self-center shrink-0">
+                      {/* Large circular photo (initials fallback when no photo).
+                          The ring picks up the card's hover so the photo and
+                          the card read as one object. */}
+                      <div
+                        className={`relative mb-5 aspect-square w-full max-w-40 overflow-hidden rounded-full self-center shrink-0 ring-2 ring-offset-4 transition-shadow duration-300 ${
+                          isDark
+                            ? "ring-paper/10 ring-offset-canvas group-hover:ring-court/70"
+                            : "ring-ink/5 ring-offset-paper group-hover:ring-court"
+                        }`}
+                      >
                         {m.photo ? (
                           <Image
                             src={m.photo}
                             alt={m.name}
                             width={176}
                             height={176}
-                            className="h-full w-full object-cover"
+                            className="h-full w-full object-cover transition-transform duration-500 ease-[var(--ease-out-hover)] group-hover:scale-[1.04]"
                             style={
                               m.imagePosition
                                 ? { objectPosition: m.imagePosition }
