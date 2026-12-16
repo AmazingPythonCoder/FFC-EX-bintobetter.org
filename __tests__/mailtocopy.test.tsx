@@ -1,4 +1,4 @@
-import { render, screen, fireEvent, waitFor, act } from "@testing-library/react";
+import { render, screen, fireEvent, waitFor, act, within } from "@testing-library/react";
 import { describe, it, expect, vi, afterEach } from "vitest";
 import { MailtoCopy, parseMailto } from "@/components/ui/MailtoCopy";
 import { site } from "@/content/site";
@@ -91,6 +91,32 @@ describe("MailtoCopy", () => {
     const toast = await screen.findByTestId("mailto-toast");
     expect(toast).not.toHaveTextContent("Copied!");
     expect(toast).toHaveTextContent(site.email);
+    // It stays up, exposed and closable, so the address can be selected.
+    expect(toast).not.toHaveAttribute("aria-hidden");
+    fireEvent.click(screen.getByRole("button", { name: "Close" }));
+    expect(screen.queryByTestId("mailto-toast")).toBeNull();
+  });
+
+  it("renders inside an open dialog when the link is in one", async () => {
+    stubClipboard(vi.fn().mockResolvedValue(undefined));
+    render(
+      <>
+        <dialog open data-testid="gate">
+          <a href={`mailto:${site.email}`}>Ask a guardian</a>
+        </dialog>
+        <MailtoCopy />
+      </>
+    );
+
+    fireEvent.click(screen.getByRole("link", { name: "Ask a guardian" }));
+
+    const toast = await screen.findByTestId("mailto-toast");
+    expect(screen.getByTestId("gate")).toContainElement(toast);
+    await waitFor(() =>
+      expect(within(screen.getByTestId("gate")).getByRole("status")).toHaveTextContent(
+        `${site.email} copied`
+      )
+    );
   });
 
   it("leaves ordinary links alone", async () => {

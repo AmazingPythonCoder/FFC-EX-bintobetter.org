@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { Check } from "@/components/ui/icons";
 
 /**
@@ -34,28 +35,31 @@ export function parseMailto(href: string): ParsedMailto | null {
 
 /**
  * Clipboard API first; the hidden-textarea fallback covers insecure contexts
- * (a plain-http preview) and browsers that refuse the async API.
+ * (a plain-http preview) and browsers that refuse the async API. The textarea
+ * goes into `host` (the open dialog, when the click came from one) because a
+ * modal dialog makes everything outside it inert, and it is removed in
+ * `finally` so a failed attempt never leaves a stray focusable element behind.
  */
-async function copyText(text: string): Promise<boolean> {
+async function copyText(text: string, host: HTMLElement): Promise<boolean> {
   try {
     await navigator.clipboard.writeText(text);
     return true;
   } catch {
     // Fall through to the legacy path.
   }
+  const area = document.createElement("textarea");
   try {
-    const area = document.createElement("textarea");
     area.value = text;
     area.setAttribute("readonly", "");
     area.style.position = "fixed";
     area.style.opacity = "0";
-    document.body.appendChild(area);
+    host.appendChild(area);
     area.select();
-    const ok = document.execCommand("copy");
-    area.remove();
-    return ok;
+    return document.execCommand("copy");
   } catch {
     return false;
+  } finally {
+    area.remove();
   }
 }
 
@@ -66,13 +70,24 @@ type Toast = ParsedMailto & {
   y: number;
   /** Rendered under the link instead of above it (link is near the top). */
   below: boolean;
+  /**
+   * The open <dialog> the link sits in, if any. A modal dialog lives in the
+   * top layer and makes the rest of the page inert, so a pop-up rendered
+   * outside it would be hidden behind it and its live region never read out.
+   */
+  host: HTMLElement | null;
 };
 
 const TOAST_HALF_WIDTH = 140;
 
 export function MailtoCopy() {
   const [toast, setToast] = useState<Toast | null>(null);
+  // Set a beat after the toast mounts, so the live region already exists when
+  // its text changes; text inserted together with a new region is often not
+  // announced.
+  const [announcement, setAnnouncement] = useState("");
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const announceTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
 
   useEffect(() => {
     const onClick = async (event: MouseEvent) => {
@@ -96,7 +111,9 @@ export function MailtoCopy() {
       if (!parsed) return;
 
       event.preventDefault();
-      const ok = await copyText(parsed.address);
+      const dialog = link.closest("dialog");
+      const host = dialog && dialog.open ? dialog : null;
+      const ok = await copyText(parsed.address, host ?? document.body);
 
       const rect = link.getBoundingClientRect();
       const below = rect.top < 96;
@@ -111,67 +128,126 @@ export function MailtoCopy() {
         x,
         y: below ? rect.bottom : rect.top,
         below,
+        host,
       });
+
+      setAnnouncement("");
+      clearTimeout(announceTimer.current);
+      announceTimer.current = setTimeout(
+        () =>
+          setAnnouncement(
+            ok
+              ? `${parsed.address} copied to the clipboard${
+                  parsed.subject ? `. Suggested subject: ${parsed.subject}` : ""
+                }`
+              : `Could not copy automatically. The address is ${parsed.address}`
+          ),
+        50
+      );
+
+      // A success confirmation clears itself. A failure stays until the
+      // visitor closes it: it is the only place the address may be shown, and
+      // they need time to select it.
       clearTimeout(timer.current);
-      timer.current = setTimeout(() => setToast(null), parsed.subject ? 4000 : 2200);
+      if (ok) {
+        timer.current = setTimeout(() => setToast(null), parsed.subject ? 4000 : 2200);
+      }
     };
 
-    const dismiss = () => setToast(null);
+    // Scrolling away dismisses a success pop-up, which is pinned to where the
+    // link was; a failure pop-up waits for Close or Escape.
+    const onScroll = () => setToast((t) => (t && t.ok ? null : t));
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setToast(null);
+    };
     document.addEventListener("click", onClick);
-    window.addEventListener("scroll", dismiss, { passive: true });
+    document.addEventListener("keydown", onKey);
+    window.addEventListener("scroll", onScroll, { passive: true });
     return () => {
       document.removeEventListener("click", onClick);
-      window.removeEventListener("scroll", dismiss);
+      document.removeEventListener("keydown", onKey);
+      window.removeEventListener("scroll", onScroll);
       clearTimeout(timer.current);
+      clearTimeout(announceTimer.current);
     };
   }, []);
 
-  return (
-    <>
-      {toast ? (
-        <div
-          key={toast.id}
-          aria-hidden="true"
-          data-testid="mailto-toast"
-          className="pointer-events-none fixed z-[60] w-max max-w-[280px] rounded-[4px] border border-court/50 bg-ink px-3.5 py-2.5 text-paper shadow-[var(--shadow-lift)] motion-safe:animate-in motion-safe:fade-in motion-safe:zoom-in-95 motion-safe:duration-200"
-          style={{
-            left: toast.x,
-            top: toast.y,
-            transform: toast.below
-              ? "translate(-50%, 10px)"
-              : "translate(-50%, calc(-100% - 10px))",
-          }}
-        >
-          <p className="flex items-center gap-1.5 text-sm font-semibold">
-            {toast.ok ? (
-              <>
-                <Check className="size-4 text-court" />
-                Copied!
-              </>
-            ) : (
-              "Copy this address:"
-            )}
-          </p>
-          <p className="mt-0.5 font-mono text-xs text-paper/70 break-all">{toast.address}</p>
-          {toast.subject ? (
-            <p className="mt-1.5 text-xs leading-snug text-paper/60">
-              Subject: <span className="text-paper">{toast.subject}</span>
-            </p>
-          ) : null}
-        </div>
-      ) : null}
+  const status = (
+    <span role="status" aria-live="polite" className="sr-only">
+      {toast ? announcement : ""}
+    </span>
+  );
 
-      {/* What a screen reader hears. The visual pop-up is aria-hidden so the
-          confirmation is announced once, from a polite live region. */}
-      <span role="status" aria-live="polite" className="sr-only">
-        {toast
-          ? toast.ok
-            ? `${toast.address} copied to the clipboard${
-                toast.subject ? `. Suggested subject: ${toast.subject}` : ""
-              }`
-            : `Could not copy automatically. The address is ${toast.address}`
-          : ""}
-      </span>
+  if (!toast) return status;
+
+  const popup = (
+    <div
+      key={toast.id}
+      // A success pop-up is visual only (the live region speaks for it). A
+      // failure pop-up has a control and selectable text, so it stays exposed.
+      aria-hidden={toast.ok ? true : undefined}
+      data-testid="mailto-toast"
+      className={`fixed z-[60] w-max max-w-[280px] rounded-[4px] border border-court/50 bg-ink px-3.5 py-2.5 text-paper shadow-[var(--shadow-lift)] motion-safe:animate-in motion-safe:fade-in motion-safe:zoom-in-95 motion-safe:duration-200 ${
+        toast.ok ? "pointer-events-none" : ""
+      }`}
+      style={{
+        left: toast.x,
+        top: toast.y,
+        transform: toast.below
+          ? "translate(-50%, 10px)"
+          : "translate(-50%, calc(-100% - 10px))",
+      }}
+    >
+      <p className="flex items-center gap-1.5 text-sm font-semibold">
+        {toast.ok ? (
+          <>
+            <Check className="size-4 text-court" />
+            Copied!
+          </>
+        ) : (
+          "Copy this address:"
+        )}
+      </p>
+      <p
+        className={`mt-0.5 break-all font-mono text-xs ${
+          toast.ok ? "text-paper/70" : "select-all text-paper"
+        }`}
+      >
+        {toast.address}
+      </p>
+      {toast.subject ? (
+        <p className="mt-1.5 text-xs leading-snug text-paper/60">
+          Subject: <span className="text-paper">{toast.subject}</span>
+        </p>
+      ) : null}
+      {toast.ok ? null : (
+        <button
+          type="button"
+          onClick={() => setToast(null)}
+          className="mt-2 rounded-[3px] border border-paper/30 px-2.5 py-1 text-xs font-medium text-paper transition-colors hover:border-court focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-paper"
+        >
+          Close
+        </button>
+      )}
+    </div>
+  );
+
+  // Inside an open modal dialog, render into it: anything outside is inert
+  // and hidden beneath the top layer.
+  return toast.host ? (
+    <>
+      {createPortal(
+        <>
+          {popup}
+          {status}
+        </>,
+        toast.host
+      )}
+    </>
+  ) : (
+    <>
+      {popup}
+      {status}
     </>
   );
 }
