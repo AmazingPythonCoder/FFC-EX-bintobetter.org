@@ -428,7 +428,7 @@ export default function Home() {
       </Section>
 
       {/* ── Testimonials ──────────────────────────────────────── */}
-      <Section id="testimonials" className="bg-paper">
+      <Section id="testimonials" className="bg-paper" continues>
         <Reveal>
           <SectionHeading
             eyebrow="Community Voice"

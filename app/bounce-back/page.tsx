@@ -279,7 +279,7 @@ export default function BounceBackPage() {
       </Section>
 
       {/* ── Photo Gallery ──────────────────────────────────── */}
-      <Section className="bg-paper">
+      <Section className="bg-paper" continues>
         <Reveal>
           <SectionHeading
             eyebrow="In the Field"
