@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { breadcrumbSchema } from "@/content/structured-data";
+import { chapterFaq, chapterFaqSchema } from "@/content/chapter-faq";
 import { Nav } from "@/components/layout/Nav";
 import { Footer } from "@/components/layout/Footer";
 import { Section } from "@/components/ui/Section";
+import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Reveal } from "@/components/motion/Reveal";
 import { FormGate } from "@/components/ui/FormGate";
 import { pageMetadata } from "@/content/site";
@@ -37,7 +39,12 @@ export default function Chapter() {
       <Nav />
 
       <main id="main-content">
-      <JsonLd data={breadcrumbSchema("Start a Chapter", "/chapter")} />
+      <JsonLd
+        data={[
+          breadcrumbSchema("Start a Chapter", "/chapter"),
+          chapterFaqSchema(),
+        ]}
+      />
 
       <Section className="bg-canvas">
         <Reveal>
@@ -123,6 +130,32 @@ export default function Chapter() {
             </FormGate>
           </div>
         </Reveal>
+      </Section>
+
+      {/* Questions people search before applying. The FAQPage markup above is
+          built from the same array, so what is marked up is exactly what is
+          shown — see content/chapter-faq.ts. */}
+      <Section className="bg-paper">
+        <Reveal>
+          <SectionHeading
+            eyebrow="Questions"
+            title="Starting a Chapter: FAQ"
+            tone="light"
+            align="left"
+          />
+        </Reveal>
+        <div className="grid gap-x-12 gap-y-8 lg:grid-cols-2">
+          {chapterFaq.map((item, i) => (
+            <Reveal key={item.question} delay={60 + i * 40}>
+              <div>
+                <h3 className="text-lg font-bold leading-snug text-ink">
+                  {item.question}
+                </h3>
+                <p className="mt-2 leading-relaxed text-ink/70">{item.answer}</p>
+              </div>
+            </Reveal>
+          ))}
+        </div>
       </Section>
 
       </main>
