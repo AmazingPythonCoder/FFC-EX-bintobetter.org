@@ -60,6 +60,7 @@ export default function EcoFilamentPage() {
             eyebrow="Project Spotlight"
             title="Eco-Filament"
             as="h1"
+            standalone
             subtitle="Repurposing plastic waste into 3D printer filament for tools and toys."
             align="left"
             tone="dark"
