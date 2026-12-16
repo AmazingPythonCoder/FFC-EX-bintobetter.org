@@ -266,7 +266,7 @@ export default function BounceBackPage() {
                   subject: "Tennis Ball Request for My Classroom",
                 },
               ]}
-              note="This opens a pre-addressed email. You can also write to us directly:"
+              note="Click to copy our address and the subject line to use. You can also write to us directly:"
             />
           </div>
         </Reveal>

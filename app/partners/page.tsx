@@ -270,7 +270,7 @@ export default function Partners() {
                 <CopyEmail
                   tone="dark"
                   className="mt-4"
-                  label="Opens a pre-addressed email, or copy the address:"
+                  label="Click to copy our address:"
                 />
               </div>
             </div>
