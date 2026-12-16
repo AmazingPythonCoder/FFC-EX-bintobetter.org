@@ -172,6 +172,33 @@ export default function GetInvolved() {
             </Reveal>
           ))}
         </div>
+        {/* Officer roles are the one way to get involved that is not always
+            open, so it is a note rather than a card with a button that might
+            lead nowhere. Recruitment for these roles was announced on
+            Instagram (June to September 2026), so point there rather than
+            promise an open position. */}
+        <Reveal delay={320}>
+          <div className="mt-10 max-w-3xl border-l-2 border-sage pl-5">
+            <h2 className="font-display text-xl font-bold text-ink">
+              Officer Roles
+            </h2>
+            <p className="mt-2 text-sm leading-relaxed text-ink/65">
+              We recruit student officers from time to time, for roles such as
+              Tech to Treasure and Eco-Filament officers, outreach,
+              fundraising, publicist, and website developer. Openings are
+              announced on{" "}
+              <a
+                href={site.instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-ink underline underline-offset-4 hover:text-sage focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+              >
+                our Instagram, @_bintobetter
+              </a>
+              .
+            </p>
+          </div>
+        </Reveal>
       </Section>
 
       <Section className="bg-field">
