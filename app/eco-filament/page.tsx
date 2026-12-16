@@ -112,25 +112,37 @@ export default function EcoFilamentPage() {
         <Reveal>
           <SectionHeading
             eyebrow="Process"
-            title="How Eco-Filament Works"
+            /* Non-breaking hyphen (U+2011): at 375px the heading otherwise
+               breaks inside the programme's name, "How Eco- / Filament Works". */
+            title="How Eco‑Filament Works"
             align="left"
             tone="dark"
           />
         </Reveal>
-        <div className="mt-6 grid gap-3 sm:grid-cols-4">
-          {["Collect Safely", "Sort and Clean", "Test Material", "Print Tools"].map((step, i) => (
-            <Reveal key={step} delay={i * 60}>
-              <div className="border border-paper/15 p-5">
-                <p className="font-mono text-xs font-medium tabular-nums text-court">
-                  {String(i + 1).padStart(2, "0")}
-                </p>
-                <h2 className="mt-3 font-display text-xl font-bold text-paper">
+        {/* Four steps in order, so an ordered list in one frame with hairline
+            dividers, a 2×2 block on phones and a single row from `sm`. They
+            were four loose boxes stacked full width on a phone, over 400px
+            for four two-word titles, with nothing to say they were a sequence.
+            The court rule after each number points on to the next step. */}
+        <Reveal delay={60}>
+          <ol className="mt-6 grid grid-cols-2 gap-px overflow-hidden rounded-md border border-paper/15 bg-paper/15 sm:grid-cols-4">
+            {["Collect Safely", "Sort and Clean", "Test Material", "Print Tools"].map((step, i, all) => (
+              <li key={step} className="flex flex-col bg-canvas p-5 sm:p-6">
+                <div className="flex items-center gap-3" aria-hidden="true">
+                  <span className="font-mono text-xs font-medium tabular-nums text-court">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  {i < all.length - 1 ? (
+                    <span className="h-px flex-1 bg-gradient-to-r from-court/50 to-transparent" />
+                  ) : null}
+                </div>
+                <h3 className="mt-4 font-display text-lg font-bold leading-snug text-paper sm:text-xl">
                   {step}
-                </h2>
-              </div>
-            </Reveal>
-          ))}
-        </div>
+                </h3>
+              </li>
+            ))}
+          </ol>
+        </Reveal>
         <Reveal delay={220}>
           <p className="mt-6 max-w-3xl text-sm leading-relaxed text-paper/60">
             Cleanup work can involve sharp litter, heat, and machinery.
