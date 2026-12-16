@@ -321,8 +321,8 @@ If you still have issues after following this guide:
    - Review error messages
 
 4. **Contact support:**
-   - Repository maintainers: See [CONTRIBUTORS.md](./CONTRIBUTORS.md)
-   - Free For Charity: See [SUPPORT.md](./SUPPORT.md)
+   - Repository maintainers: See [CONTRIBUTORS.md](../../CONTRIBUTORS.md)
+   - Free For Charity: See [SUPPORT.md](../../SUPPORT.md)
    - GitHub Pages: [GitHub Support](https://support.github.com)
 
 ---
@@ -332,5 +332,5 @@ If you still have issues after following this guide:
 - [GitHub Pages Documentation](https://docs.github.com/en/pages)
 - [Custom Domain Setup](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site)
 - [GitHub Actions Deployment](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site#publishing-with-a-custom-github-actions-workflow)
-- [Deployment Guide](./DEPLOYMENT.md) - Full deployment documentation
+- [Deployment Guide](../../DEPLOYMENT.md) - Full deployment documentation
 - [Troubleshooting Guide](./TROUBLESHOOTING_404.md) - Detailed troubleshooting

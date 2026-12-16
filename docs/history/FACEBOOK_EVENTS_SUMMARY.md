@@ -392,7 +392,7 @@ The Facebook Events integration will significantly increase visibility of Free F
 
 - **Full Requirements:** [FACEBOOK_EVENTS_REQUIREMENTS.md](./FACEBOOK_EVENTS_REQUIREMENTS.md)
 - **Implementation Guide:** [FACEBOOK_EVENTS_SETUP.md](./FACEBOOK_EVENTS_SETUP.md)
-- **External Dependencies:** [EXTERNAL_DEPENDENCIES.md](./EXTERNAL_DEPENDENCIES.md)
+- **External Dependencies:** [EXTERNAL_DEPENDENCIES.md](../../EXTERNAL_DEPENDENCIES.md)
 - **Privacy Policy:** [src/app/privacy-policy/page.tsx](./src/app/privacy-policy/page.tsx)
 - **Cookie Policy:** [src/app/cookie-policy/page.tsx](./src/app/cookie-policy/page.tsx)
 
