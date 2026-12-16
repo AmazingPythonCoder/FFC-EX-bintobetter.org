@@ -165,7 +165,7 @@ export default function Donate() {
 
                     <p
                       className={`mt-auto pt-5 text-xs leading-snug ${
-                        t.featured ? "text-paper/50" : "text-ink/50"
+                        t.featured ? "text-paper/50" : "text-ink/60"
                       }`}
                     >
                       Enough for {fmt(chairsFor(t.balls))} classroom chairs
@@ -246,7 +246,7 @@ export default function Donate() {
                 <p className="mt-3 flex-1 text-sm leading-relaxed text-paper/70">
                   {donate.tennis.description}
                 </p>
-                <p className="mt-3 text-xs italic text-paper/50">
+                <p className="mt-3 text-xs italic text-paper/60">
                   {donate.tennis.note}
                 </p>
                 <div className="mt-6">
