@@ -325,14 +325,20 @@ export const impactTimeline = [
  * the homepage should be able to see which programme has something coming up
  * and what they could contribute to.
  *
- * `when` is deliberately a free-text string rather than a date. Neither of
- * these has a confirmed public date — the hackathon's is genuinely undecided,
- * and the cleanup's has not been announced — and inventing one to make the
- * section look finished is the one thing this section must not do. Replace the
- * string with a real date the moment there is one; nothing else has to change.
+ * These are the programmes' recurring events, not dated listings. Cleanups and
+ * workshops recur through the year, and each date goes out on the mailing list
+ * (and Instagram) once it is set — so `when` says where the next date appears
+ * rather than promising it is "soon". "Date announced soon" sat here from
+ * August to December, which is the staleness this wording avoids.
  *
+ * `when` stays free text on purpose. When an event has a confirmed public
+ * date, put the date here; never invent one to make the section look finished.
  * An event with a real date should move to `impactTimeline` once it has
  * happened, so the history below stays the record of what actually took place.
+ *
+ * The Tech to Treasure Hackathon is no longer listed: its announced date has
+ * passed and no outcome has been published, so it is neither upcoming nor
+ * something the timeline can record yet.
  */
 export const upcomingEvents: {
   branch: string;
@@ -344,18 +350,18 @@ export const upcomingEvents: {
   {
     branch: "Eco-Filament",
     title: "Community Cleanup",
-    when: "Date announced soon",
+    when: "Next date via the mailing list",
     location: "Fremont, CA",
     detail:
       "A few hours of collecting litter from a local park or creek. Volunteers of any age are welcome; supplies are provided.",
   },
   {
     branch: "Tech to Treasure",
-    title: "Tech to Treasure Hackathon",
-    when: "Date to be confirmed",
-    location: "Tully Community Branch Library, San Jose, CA",
+    title: "Hands-On Tech Workshop",
+    when: "Next date via the mailing list",
+    location: "Fremont, CA",
     detail:
-      "An eight-hour environmental hackathon: teams build something that addresses a sustainability problem, with mentors on hand.",
+      "A free session where students take apart real devices to see how they work. Recent workshops covered LEDs, speakers, and servos, and the inside of a PC.",
   },
 ];
 
