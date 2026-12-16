@@ -77,8 +77,14 @@ describe("legal pages", () => {
       /googletagmanager|google-analytics|gtag\(|clarity\.ms|connect\.facebook\.net|fbq\(|<iframe|document\.cookie|localStorage|sessionStorage/i;
 
     const offenders: string[] = [];
+    // The one sanctioned frame: Instagram posts, created only after the
+    // visitor clicks, which the policy discloses. That file is exempt from the
+    // `<iframe` check alone; every other banned pattern still applies to it.
+    // Its click-to-load behaviour is pinned in instagram.test.tsx.
+    const frameAllowed = path.join("components", "ui", "InstagramEmbeds.tsx");
     const check = (full: string) => {
-      const src = fs.readFileSync(full, "utf8");
+      let src = fs.readFileSync(full, "utf8");
+      if (full.endsWith(frameAllowed)) src = src.replace(/<iframe/gi, "");
       if (banned.test(src)) offenders.push(full);
     };
     const walk = (dir: string) => {
@@ -89,10 +95,6 @@ describe("legal pages", () => {
         } else if (/\.(tsx?|css|html|js|mjs)$/.test(entry.name)) {
           // The policy text itself names the trackers it disclaims.
           if (full.endsWith(path.join("content", "legal.ts"))) continue;
-          // The one sanctioned frame: Instagram posts, created only after the
-          // visitor clicks, which the policy discloses. Its click-to-load
-          // behaviour is pinned in instagram.test.tsx.
-          if (full.endsWith(path.join("components", "ui", "InstagramEmbeds.tsx"))) continue;
           check(full);
         }
       }

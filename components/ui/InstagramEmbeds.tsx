@@ -95,10 +95,23 @@ function Preview({ post }: { post: InstagramPost }) {
 
 export function InstagramEmbeds({ posts }: { posts: InstagramPost[] }) {
   const [loaded, setLoaded] = useState(false);
+  const grid = useRef<HTMLDivElement>(null);
+
+  // The button that loaded the posts disappears with the click, so focus would
+  // otherwise fall back to <body>. Move it to the posts it just revealed.
+  useEffect(() => {
+    if (loaded) grid.current?.focus();
+  }, [loaded]);
 
   return (
     <div>
-      <div className="grid items-start gap-6 md:grid-cols-3">
+      <div
+        ref={grid}
+        tabIndex={-1}
+        role="region"
+        aria-label="Instagram posts"
+        className="grid items-start gap-6 rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink md:grid-cols-3"
+      >
         {posts.map((post) =>
           loaded ? (
             <Embed key={post.code} post={post} />
@@ -128,7 +141,7 @@ export function InstagramEmbeds({ posts }: { posts: InstagramPost[] }) {
         </a>
       </div>
       {loaded ? null : (
-        <p className="mt-3 max-w-xl text-xs leading-relaxed text-ink/50">
+        <p className="mt-3 max-w-xl text-xs leading-relaxed text-ink/70">
           Posts load from Instagram, which may set its own cookies once you show
           them. Nothing loads from Instagram until you click.
         </p>

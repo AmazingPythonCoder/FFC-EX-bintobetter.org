@@ -28,6 +28,9 @@ describe("Instagram embeds", () => {
 
     fireEvent.click(screen.getByRole("button", { name: /show posts from instagram/i }));
 
+    // Focus follows the click to the posts instead of falling to <body>.
+    expect(screen.getByRole("region", { name: "Instagram posts" })).toHaveFocus();
+
     const frames = [...container.querySelectorAll("iframe")];
     expect(frames.map((f) => f.getAttribute("src"))).toEqual(
       instagramPosts.map(instagramEmbedUrl)
