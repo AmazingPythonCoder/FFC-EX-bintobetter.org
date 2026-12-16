@@ -1,3 +1,11 @@
+/**
+ * Brand colours that have to be written out as literals outside CSS (the web
+ * app manifest and the viewport theme colour). They mirror --canvas and
+ * --paper in app/globals.css; __tests__/manifest.test.ts keeps them in step.
+ */
+export const THEME_COLOR = "#0c2418";
+export const BACKGROUND_COLOR = "#f5f5ee";
+
 /** The live public site. Anything else is a test or preview deployment. */
 export const PRODUCTION_URL = "https://bintobetter.org";
 

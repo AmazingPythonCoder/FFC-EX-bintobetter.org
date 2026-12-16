@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Hanken_Grotesk, DM_Mono, Geist } from "next/font/google";
 import "./globals.css";
 import { cn } from "@/lib/utils";
@@ -6,6 +6,7 @@ import {
   site,
   isProductionSite,
   DEFAULT_OG_IMAGE,
+  THEME_COLOR,
   OG_IMAGE_WIDTH,
   OG_IMAGE_HEIGHT,
 } from "@/content/site";
@@ -73,6 +74,12 @@ export const metadata: Metadata = {
   // Belt and braces alongside robots.txt: a noindex header on every page of a
   // test deployment, which also covers crawlers that ignore robots.txt.
   ...(isProductionSite() ? {} : { robots: { index: false, follow: false } }),
+};
+
+// Tints the browser UI (Android address bar, iOS Safari's top bar) to the
+// brand's dark green, matching theme_color in app/manifest.ts.
+export const viewport: Viewport = {
+  themeColor: THEME_COLOR,
 };
 
 export default function RootLayout({
