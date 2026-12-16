@@ -104,15 +104,19 @@ export default function Partners() {
 
         {corporatePartners.map((partner, i) => (
           <Reveal key={partner.name} delay={i * 100}>
-            <div className="mt-6 flex flex-col gap-10 border border-ink/10 rounded-[3px] p-8 md:flex-row md:items-center">
-              {/* Logo — large and prominent */}
-              <div className="flex shrink-0 items-center justify-center md:w-80">
+            <div className="mt-6 flex flex-col gap-6 rounded-md border border-ink/10 p-6 sm:p-8 md:flex-row md:items-center md:gap-10">
+              {/* Logo — large and prominent, but inside a fixed frame. Sized by
+                  width alone, a square mark (Sun Dragon) rendered at the full
+                  column width and came out nearly 300px tall, making its card
+                  twice the height of the wordmark cards beside it. Every logo
+                  now fits the same box, so the three cards share a rhythm. */}
+              <div className="relative h-28 w-full shrink-0 sm:h-32 md:h-36 md:w-72">
                 <Image
                   src={partner.logo}
                   alt={partner.name}
-                  width={360}
-                  height={200}
-                  className="max-w-full object-contain"
+                  fill
+                  sizes="(min-width: 768px) 288px, 90vw"
+                  className="object-contain object-left md:object-center"
                 />
               </div>
 
