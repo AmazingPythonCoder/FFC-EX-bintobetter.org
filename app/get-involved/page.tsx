@@ -143,7 +143,7 @@ export default function GetInvolved() {
                       </a>
                       {action.href.startsWith("mailto:") ? (
                         <p className="mt-2 text-xs text-ink/50">
-                          Opens a pre-addressed email to {site.email}
+                          Click to copy {site.email}
                         </p>
                       ) : null}
                     </>

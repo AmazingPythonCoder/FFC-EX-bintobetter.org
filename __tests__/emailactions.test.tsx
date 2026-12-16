@@ -52,9 +52,9 @@ describe("email actions", () => {
     expect(screen.getAllByText(site.email).length).toBeGreaterThan(0);
   });
 
-  it("says out loud that the buttons open an email", () => {
+  it("says out loud that the buttons copy the address", () => {
     render(<EmailActions actions={[{ label: "Email us", subject: "Hello" }]} />);
-    expect(screen.getByText(/pre-addressed email/i)).toBeInTheDocument();
+    expect(screen.getByText(/copy our address/i)).toBeInTheDocument();
   });
 
   it("copies the address and confirms it", async () => {

@@ -11,6 +11,7 @@ import {
   OG_IMAGE_HEIGHT,
 } from "@/content/site";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { MailtoCopy } from "@/components/ui/MailtoCopy";
 import { organizationSchema, websiteSchema } from "@/content/structured-data";
 
 // Body font. `display: "swap"` matches the other two — without it this one
@@ -101,6 +102,9 @@ export default function RootLayout({
             rather than repeating (and risking contradicting) it. */}
         <JsonLd data={[organizationSchema, websiteSchema]} />
         {children}
+        {/* Every mailto: link copies the address instead of relying on a mail
+            app being installed. See components/ui/MailtoCopy.tsx. */}
+        <MailtoCopy />
       </body>
     </html>
   );
