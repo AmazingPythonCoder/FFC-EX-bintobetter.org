@@ -48,7 +48,7 @@ export const techToTreasureFaq: { question: string; answer: string }[] = [
   {
     question: "Where are the workshops held?",
     answer:
-      "Our in-person sessions have been held in Fremont, California, at 5298 Rancho Del Norte Dr, including outside the red barn at Patterson Ranch. We have also run a virtual workshop online for students who could not attend in person.",
+      "Our in-person sessions have been held in Fremont, California: at 5298 Rancho Del Norte Dr, including outside the red barn at Patterson Ranch, and at the Fremont Main Library on Stevenson Blvd. We have also run a virtual workshop online for students who could not attend in person.",
   },
   {
     question: "What happens to the devices after a workshop?",

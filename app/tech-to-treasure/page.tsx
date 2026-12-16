@@ -85,6 +85,13 @@ const workshopPhotos = [
 // In-person workshops we've hosted. The March 1 session details are our
 // original format; the April 19 and June 28 details come from each session's
 // sign-up form, with the stations built from the topics each form describes.
+// The August 16 and November 14 details come from the announcement and recap
+// posts on our Instagram; neither published a station breakdown, so their
+// `stations` are empty and the card leaves that block out rather than invent
+// one.
+//
+// Order here does not matter: the page sorts by date, shows the three most
+// recent in full, and lists the rest under "Earlier workshops".
 //
 // `outcome` and `takeaways` lead each card. The page previously opened every
 // workshop with its logistics — date, age band, group size — which answers a
@@ -94,6 +101,13 @@ const workshopPhotos = [
 // the logistics are demoted to one line. Outcomes match the impact timeline in
 // content/events.ts; takeaways are the guided prompts the students worked
 // through at the stations below.
+type Station = {
+  name: string;
+  components: string[];
+  promptLabel: string;
+  prompts: string[];
+};
+
 const workshops = [
   {
     date: "March 1, 2026",
@@ -309,7 +323,59 @@ const workshops = [
       },
     ],
   },
+  {
+    date: "August 16, 2026",
+    startDate: "2026-08-16T16:30:00-07:00",
+    endDate: "2026-08-16T18:00:00-07:00",
+    locality: "Fremont",
+    region: "CA",
+    location: "5298 Rancho Del Norte Dr, Fremont, CA 94555",
+    outcome:
+      "Around 40 students took apart LED bulbs, speakers, and servos to see the circuitry inside, getting a hands-on look at how the technology in everyday devices works.",
+    takeaways: [
+      "Explored how an LED bulb is built and powered",
+      "Looked inside speakers and sound systems",
+      "Saw what makes a servo move",
+      "Covered the basics of circuitry and embedded systems",
+    ],
+    details: [
+      { label: "When", value: "August 16 · 4:30 PM – 6:00 PM" },
+      { label: "Duration", value: "1.5 hours" },
+      { label: "Attendance", value: "Around 40 students" },
+    ],
+    stations: [] as Station[],
+  },
+  {
+    date: "November 14, 2026",
+    startDate: "2026-11-14T10:05:00-08:00",
+    endDate: "2026-11-14T12:55:00-08:00",
+    locality: "Fremont",
+    region: "CA",
+    location: "Fremont Main Library · 2400 Stevenson Blvd, Fremont, CA 94538",
+    outcome:
+      "Students explored the inside of a PC at the Fremont Main Library, learning what the CPU, RAM, and motherboard each do and how reusing electronics helps cut down on e-waste.",
+    takeaways: [
+      "Explored the inside of a desktop PC",
+      "Found the CPU, RAM, and motherboard and what each one does",
+      "Learned how a computer's hardware fits together",
+      "Talked through how reusing electronics reduces e-waste",
+    ],
+    details: [
+      { label: "When", value: "November 14 · 10:05 AM – 12:55 PM" },
+      { label: "Duration", value: "About 3 hours" },
+      { label: "Cost", value: "Free" },
+    ],
+    stations: [] as Station[],
+  },
 ];
+
+// Newest first. ISO start dates sort correctly as strings.
+const workshopsByDate = [...workshops].sort((a, b) =>
+  b.startDate.localeCompare(a.startDate)
+);
+const RECENT_WORKSHOP_COUNT = 3;
+const recentWorkshops = workshopsByDate.slice(0, RECENT_WORKSHOP_COUNT);
+const earlierWorkshops = workshopsByDate.slice(RECENT_WORKSHOP_COUNT);
 
 export default function TechToTreasurePage() {
   return (
@@ -486,15 +552,15 @@ export default function TechToTreasurePage() {
 
         <Reveal delay={100}>
           <p className="mb-8 max-w-2xl text-base text-paper/60">
-            We&apos;ve hosted several in-person workshops for local students, each
-            built entirely around repurposed e-waste that&apos;s responsibly
-            recycled afterward. Here&apos;s what students took away from each
-            session, most recent last.
+            We&apos;ve hosted several in-person workshops for local
+            students, each built entirely around repurposed e-waste that&apos;s
+            responsibly recycled afterward. Here are our three most recent
+            sessions, newest first, and what students took away from each.
           </p>
         </Reveal>
 
         <div className="space-y-8">
-          {workshops.map((w, i) => (
+          {recentWorkshops.map((w, i) => (
             <Reveal key={w.date} delay={120 + i * 60}>
               <div className="border border-paper/15 bg-field overflow-hidden">
                 <div className="p-8 md:p-12">
@@ -534,12 +600,14 @@ export default function TechToTreasurePage() {
 
                   {/* Logistics, kept for anyone sizing up a session of their own
                       but no longer the first thing on the card. */}
-                  <p className="mb-8 text-sm text-paper/50">
+                  <p className={`text-sm text-paper/50 ${w.stations.length ? "mb-8" : ""}`}>
                     {w.details.map((d) => `${d.label}: ${d.value}`).join(" · ")}
                     {" · "}
                     {w.location}
                   </p>
 
+                  {w.stations.length ? (
+                  <>
                   <h4 className="font-mono text-xs font-medium uppercase tracking-[0.12em] text-sage mb-4">
                     Stations &amp; Activities
                   </h4>
@@ -565,11 +633,35 @@ export default function TechToTreasurePage() {
                       </div>
                     ))}
                   </div>
+                  </>
+                  ) : null}
                 </div>
               </div>
             </Reveal>
           ))}
         </div>
+
+        {/* Older sessions, kept on the page as a short record rather than
+            full cards. Their EducationEvent markup is still emitted above. */}
+        {earlierWorkshops.length ? (
+          <Reveal delay={120}>
+            <div className="mt-10 border border-paper/15 p-6 md:p-8">
+              <h3 className="font-mono text-xs font-medium uppercase tracking-[0.12em] text-sage mb-5">
+                Earlier workshops
+              </h3>
+              <ul className="divide-y divide-paper/10">
+                {earlierWorkshops.map((w) => (
+                  <li key={w.date} className="grid gap-1 py-4 first:pt-0 last:pb-0 sm:grid-cols-[11rem_1fr] sm:gap-6">
+                    <p className="font-mono text-xs uppercase tracking-[0.1em] text-paper/60">
+                      {w.date}
+                    </p>
+                    <p className="text-sm leading-relaxed text-paper/70">{w.outcome}</p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </Reveal>
+        ) : null}
 
         {/* Workshop & impact photo gallery — drop images into the slots below.
             Source album: WORKSHOP_ALBUM (Google Photos). */}
