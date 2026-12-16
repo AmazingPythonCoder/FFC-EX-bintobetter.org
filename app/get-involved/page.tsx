@@ -142,7 +142,7 @@ export default function GetInvolved() {
                         {action.label}
                       </a>
                       {action.href.startsWith("mailto:") ? (
-                        <p className="mt-2 text-xs text-ink/50">
+                        <p className="mt-2 text-xs text-ink/60">
                           Opens a pre-addressed email to {site.email}
                         </p>
                       ) : null}
