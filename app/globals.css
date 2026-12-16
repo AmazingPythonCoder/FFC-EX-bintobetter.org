@@ -234,15 +234,6 @@ body {
   100% { transform: translateY(300%); opacity: 0; }
 }
 
-/* Ripple — concentric pulsing rings (Magic UI) */
-@keyframes ripple {
-  0%, 100% { transform: translate(-50%, -50%) scale(1); }
-  50%      { transform: translate(-50%, -50%) scale(0.92); }
-}
-.animate-ripple {
-  animation: ripple 3.2s var(--ease-out-soft) calc(var(--i, 0) * 0.18s) infinite;
-}
-
 /* ── Depth + texture utilities ─────────────────────────────── */
 
 /* Layered radial mesh for dark sections — deep canvas with a soft court glow */
@@ -284,9 +275,6 @@ body {
     transition-duration: 0.01ms !important;
   }
   .ken-burns {
-    animation: none;
-  }
-  .animate-ripple {
     animation: none;
   }
   .shine {
