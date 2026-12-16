@@ -26,6 +26,7 @@ import {
   techToTreasureFaqSchema,
 } from "@/content/tech-to-treasure-faq";
 import { bounceBackFaq, bounceBackFaqSchema } from "@/content/bounce-back-faq";
+import { teamGroups } from "@/content/team";
 
 /**
  * `content/site.ts` resolves its origin from NEXT_PUBLIC_SITE_URL at import
@@ -247,6 +248,29 @@ describe("seo", () => {
     const crumb = breadcrumbSchema("Bounce Back Project", "/bounce-back");
     expect(crumb.itemListElement[1].item).toBe(`${site.url}/bounce-back/`);
     expect(crumb.itemListElement[0].item).toBe(`${site.url}/`);
+  });
+
+  it("names the co-founders listed on the team page", () => {
+    const names = organizationSchema.founder.map((f) => f.name);
+    expect(names.length).toBeGreaterThan(0);
+    for (const name of names) {
+      expect(
+        teamGroups.some((g) =>
+          g.members.some((m) => m.name === name && /co-founder/i.test(m.role))
+        ),
+        name
+      ).toBe(true);
+    }
+  });
+
+  it("lists every award as its own value", () => {
+    expect(Array.isArray(organizationSchema.award)).toBe(true);
+    expect(organizationSchema.award).toContain(
+      "2026 CRRA Outstanding School Recycling Program Award"
+    );
+    expect(organizationSchema.award).toContain(
+      "2026 UNA-USA East Bay Global Citizen Award"
+    );
   });
 
   it("the Bounce Back FAQ schema matches the questions rendered on the page", () => {

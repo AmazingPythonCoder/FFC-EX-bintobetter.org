@@ -1,4 +1,5 @@
 import { site, absoluteUrl } from "@/content/site";
+import { teamGroups } from "@/content/team";
 
 /**
  * Structured data (schema.org / JSON-LD) for the site.
@@ -17,11 +18,23 @@ import { site, absoluteUrl } from "@/content/site";
 /** Stable @id so other nodes can reference the org instead of restating it. */
 export const ORG_ID = `${site.url}/#organization`;
 
+/**
+ * The co-founders, read from the team roster rather than restated, so the
+ * markup cannot name someone the Officers & Team page does not.
+ */
+const founders = teamGroups
+  .flatMap((group) => group.members)
+  .filter((member) => /co-founder/i.test(member.role))
+  .map((member) => ({ "@type": "Person" as const, name: member.name }));
+
 export const organizationSchema = {
   "@context": "https://schema.org",
   "@type": "Organization",
   "@id": ORG_ID,
   name: site.name,
+  // How the name is written where spaces are not allowed: the domain and the
+  // Instagram handle. Lets a search for "bintobetter" resolve to this entity.
+  alternateName: "BinToBetter",
   url: absoluteUrl("/"),
   logo: absoluteUrl("/logo.webp"),
   image: absoluteUrl("/logo.webp"),
@@ -45,7 +58,13 @@ export const organizationSchema = {
     "@type": "AdministrativeArea",
     name: "San Francisco Bay Area, California",
   },
-  award: "2026 CRRA Outstanding School Recycling Program Award",
+  // Every honor listed on /achievements, and only those. `award` accepts
+  // multiple values; a single string was naming the oldest of three.
+  award: [
+    "2026 UNA-USA East Bay Global Citizen Award",
+    "2026 CRRA Outstanding School Recycling Program Award",
+  ],
+  founder: founders,
   knowsAbout: [
     "Tennis ball recycling",
     "Tennis ball chair leg covers for classrooms",
