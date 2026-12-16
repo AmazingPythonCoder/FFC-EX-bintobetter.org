@@ -202,7 +202,7 @@ export default function BounceBackPage() {
           {/* Right - impact summary */}
           <Reveal delay={300}>
             <div className="border border-paper/15 bg-field rounded-[3px] p-8 text-center flex min-h-80 flex-col items-center justify-center gap-4">
-              <p className="font-mono text-xs font-medium uppercase tracking-[0.12em] text-sage">
+              <p className="font-mono text-xs font-medium uppercase tracking-[0.12em] text-court">
                 Impact to Date
               </p>
               <p className="font-mono text-[clamp(3rem,8vw,5rem)] font-medium tabular-nums text-court leading-none">
@@ -218,7 +218,7 @@ export default function BounceBackPage() {
                 ].map(([value, label]) => (
                   <div key={label} className="border border-paper/10 p-3">
                     <p className="font-mono text-lg text-court">{value}</p>
-                    <p className="mt-1 text-xs uppercase tracking-[0.1em] text-paper/50">
+                    <p className="mt-1 text-xs uppercase tracking-[0.1em] text-paper/60">
                       {label}
                     </p>
                   </div>
