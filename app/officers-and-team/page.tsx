@@ -97,7 +97,7 @@ export default function OfficersAndTeam() {
                 {group.members.map((m) => (
                   <Reveal key={`${group.category}-${m.name}`} delay={80} className="h-full">
                     <div
-                      className={`group flex h-full flex-col items-start border p-5 rounded-[3px] transition-[transform,border-color,box-shadow] duration-300 ease-[var(--ease-out-hover)] hover:-translate-y-[3px] ${
+                      className={`group flex h-full flex-col items-start border p-5 rounded-[3px] transition-[translate,border-color,box-shadow] duration-300 ease-[var(--ease-out-hover)] hover:-translate-y-[3px] ${
                         isDark
                           ? "border-paper/15 bg-canvas/40 hover:border-court/50 hover:shadow-[var(--shadow-glow)]"
                           : "border-ink/10 bg-paper hover:border-ink/25 hover:shadow-[0_10px_28px_-12px_rgba(0,0,0,0.18)]"
