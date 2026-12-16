@@ -169,7 +169,7 @@ export default function BounceBackPage() {
                       interested in participating can visit the{" "}
                       <Link
                         href="/partners"
-                        className="text-court underline-offset-2 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-court"
+                        className="text-court underline underline-offset-4 transition-colors hover:text-paper focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-court"
                       >
                         Partners page
                       </Link>{" "}
