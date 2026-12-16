@@ -65,7 +65,7 @@ export const press: Award[] = [
   {
     title: "A second life for used tennis balls",
     from: "NBC Bay Area",
-    when: "2026",
+    when: "September 2026",
     summary:
       "NBC Bay Area reporter Cinthia Pimentel featured Bin to Better's Bounce Back program, showing how students prepare donated tennis balls for reuse in classrooms, assisted living centers, and pet care.",
     link: {
