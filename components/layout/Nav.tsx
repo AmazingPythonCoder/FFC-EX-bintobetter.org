@@ -11,7 +11,25 @@ export function Nav() {
   const [programsOpen, setProgramsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const programsButtonRef = useRef<HTMLButtonElement>(null);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
   const pathname = usePathname();
+
+  // Escape closes the open mobile menu and puts focus back on the toggle. The
+  // panel is a disclosure that pushes the page down, not a modal, so it does
+  // not trap focus; but it fills most of a phone's screen, and without this a
+  // keyboard or switch user had to find the toggle again to put it away. The
+  // listener is on the document because focus is usually on one of the links
+  // inside the panel, not on the toggle, when someone wants out.
+  useEffect(() => {
+    if (!open) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      setOpen(false);
+      menuButtonRef.current?.focus();
+    };
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [open]);
 
   useEffect(() => {
     let raf = 0;
@@ -170,6 +188,8 @@ export function Nav() {
 
         {/* Mobile hamburger */}
         <button
+          ref={menuButtonRef}
+          type="button"
           className="relative flex h-10 w-10 items-center justify-center md:hidden focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-canvas"
           aria-label="Toggle menu"
           aria-expanded={open}
