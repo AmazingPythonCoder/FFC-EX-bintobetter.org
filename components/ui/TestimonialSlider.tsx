@@ -63,19 +63,47 @@ export function TestimonialSlider({ items }: TestimonialSliderProps) {
         if (!e.currentTarget.contains(e.relatedTarget)) setHovered(false);
       }}
     >
+      {/* Every testimonial is also laid out, invisibly, in the same grid cell
+          as the one on show, so the panel is always as tall as the longest
+          quote. Without that the panel resized on every rotation (the quotes
+          differ in height by hundreds of pixels on a phone), and the controls
+          and the whole page below them jumped every six seconds. The sizers
+          are `invisible` and aria-hidden, so they are neither seen, announced,
+          nor part of the live region's text; the visible slide is the only
+          blockquote in the accessibility tree, exactly as before. */}
       {/* ARIA APG carousel pattern: announce slide changes only while rotation
           is stopped. A live region that fires during auto-rotation talks over
           the visitor every 6 seconds. */}
       <div
-        className="border border-ink/8 bg-paper px-8 py-10 rounded-md"
+        className="grid rounded-md border border-ink/10 bg-paper px-6 py-8 shadow-[0_1px_3px_rgba(0,0,0,0.04)] sm:px-8 sm:py-10"
         aria-live={rotating ? "off" : "polite"}
         aria-atomic="true"
       >
-        <blockquote>
-          <p className="text-lg leading-relaxed text-ink/80 sm:text-xl">
+        {items.map((sizer, i) => (
+          <div
+            key={`sizer-${i}`}
+            aria-hidden="true"
+            className="invisible col-start-1 row-start-1 flex flex-col gap-6"
+          >
+            <p className="text-base leading-relaxed sm:text-lg lg:text-xl">
+              &ldquo;{sizer.quote}&rdquo;
+            </p>
+            <div className="border-t pt-5">
+              <p className="font-mono text-sm font-medium">{sizer.author}</p>
+              <p className="mt-0.5 font-mono text-xs">{sizer.role}</p>
+            </div>
+          </div>
+        ))}
+        {/* Keyed on the index so each new slide mounts and fades in (200ms,
+            opacity only; the global reduced-motion rule removes it). */}
+        <blockquote
+          key={current}
+          className="col-start-1 row-start-1 flex flex-col justify-between gap-6 animate-in fade-in duration-200"
+        >
+          <p className="text-base leading-relaxed text-ink/80 sm:text-lg lg:text-xl">
             &ldquo;{item.quote}&rdquo;
           </p>
-          <footer className="mt-6 border-t border-ink/10 pt-5">
+          <footer className="border-t border-ink/10 pt-5">
             <p className="font-mono text-sm font-medium text-ink">{item.author}</p>
             <p className="mt-0.5 font-mono text-xs text-sage">{item.role}</p>
           </footer>
