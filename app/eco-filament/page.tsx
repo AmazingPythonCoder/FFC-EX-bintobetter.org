@@ -38,9 +38,9 @@ const ecoFilamentRecord = impactTimeline
 
 export const metadata: Metadata = pageMetadata({
   route: "/eco-filament",
-  title: "Eco-Filament: Plastic Waste into 3D Filament",
+  title: "Eco-Filament: Plastic to 3D-Printed Sensory Toys",
   description:
-    "Turning cleaned, sorted plastic waste into 3D printer filament for tools and sensory toys, with Bay Area park and creek cleanups that volunteers can join.",
+    "Cleaned, sorted plastic waste becomes 3D printer filament for sensory toys and tools donated to students with sensory needs. Join a Bay Area park or creek cleanup.",
   image: "/og/eco-filament.jpg",
   imageAlt:
     "Two cleanup volunteers with a litter grabber and collection bags in a grassy field",
@@ -58,10 +58,10 @@ export default function EcoFilamentPage() {
           programServiceSchema({
             name: "Eco-Filament: plastic waste into 3D printer filament",
             description:
-              "Suitable plastic waste collected at community cleanups and drop-offs, processed into 3D printer filament, and printed into tools and toys that are donated.",
+              "Suitable plastic waste collected at community cleanups and drop-offs, processed into 3D printer filament, and printed into sensory toys and tools that are donated to students with sensory needs.",
             route: "/eco-filament",
             serviceType: "Plastic recycling and 3D printing",
-            audience: "Community groups, schools, and volunteers",
+            audience: "Students with sensory needs, schools, community groups, and volunteers",
           }),
         ]}
       />
