@@ -16,7 +16,7 @@ export const partnerLogos: { src: string; name?: string }[] = [
   { src: "/partners-logos/page-23-xref-91.webp", name: "Lifetime Activities" },
   { src: "/partners-logos/page-23-xref-92.webp", name: "Kim Grant Tennis Academy" },
   { src: "/partners-logos/page-23-xref-94.webp", name: "Cupertino Hills Swim and Racquet Club" },
-  { src: "/partners-logos/page-24-xref-97.webp" },
+  { src: "/partners-logos/page-24-xref-97.webp", name: "San José Swim & Racquet Club" },
   { src: "/partners-logos/page-24-xref-99.webp", name: "Kona Kai Swim and Racquet Club" },
   { src: "/partners-logos/page-25-xref-102.webp", name: "Allie's Doggie Day Camp" },
   { src: "/partners-logos/page-26-xref-105.webp", name: "Lucky Buddies Pet Sitting" },
