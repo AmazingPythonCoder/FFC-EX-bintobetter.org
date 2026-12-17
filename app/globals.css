@@ -141,10 +141,20 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-h1, h2, h3, h4 {
-  font-family: var(--font-display), system-ui, sans-serif;
-  text-wrap: balance;
-  letter-spacing: -0.02em;
+/* In the base layer, not unlayered. Tailwind v4 emits utilities inside
+   `@layer utilities`, and any unlayered rule beats every layered one regardless
+   of specificity — so while this sat outside a layer, `font-mono` and
+   `tracking-*` on a heading were silently ignored. The small-caps eyebrow
+   headings (`<h3|h4 className="font-mono … tracking-[0.12em]">`) rendered in
+   the display face with negative tracking instead of DM Mono, and every
+   `tracking-tight` heading got -0.02em instead of -0.025em. As a base style
+   these are defaults that a utility class on the element can override. */
+@layer base {
+  h1, h2, h3, h4 {
+    font-family: var(--font-display), system-ui, sans-serif;
+    text-wrap: balance;
+    letter-spacing: -0.02em;
+  }
 }
 
 @keyframes marquee {
