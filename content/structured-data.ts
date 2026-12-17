@@ -225,12 +225,19 @@ export function programServiceSchema({
   route,
   serviceType,
   audience,
+  areas = ["San Francisco Bay Area, California"],
 }: {
   name: string;
   description: string;
   route: string;
   serviceType: string;
   audience: string;
+  /**
+   * Where the programme runs. Defaults to the Bay Area, home base for all
+   * three; a programme that chapters also run elsewhere lists those places,
+   * and only once its page says so.
+   */
+  areas?: string[];
 }) {
   return {
     "@context": "https://schema.org",
@@ -240,10 +247,10 @@ export function programServiceSchema({
     serviceType,
     url: absoluteUrl(`${route.replace(/\/$/, "")}/`),
     provider: { "@id": ORG_ID },
-    areaServed: {
+    areaServed: areas.map((area) => ({
       "@type": "AdministrativeArea",
-      name: "San Francisco Bay Area, California",
-    },
+      name: area,
+    })),
     audience: { "@type": "Audience", audienceType: audience },
     offers: {
       "@type": "Offer",
