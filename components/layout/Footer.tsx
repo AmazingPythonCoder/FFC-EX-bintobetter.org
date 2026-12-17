@@ -32,7 +32,7 @@ export function Footer() {
 
         {/* Explore */}
         <div>
-          <h4 className="font-mono text-xs font-medium uppercase tracking-[0.12em] text-sage mb-4">
+          <h4 className="font-mono text-xs font-medium uppercase tracking-[0.12em] text-court mb-4">
             Explore
           </h4>
           <ul className="space-y-2 text-sm text-paper/70">
@@ -55,7 +55,7 @@ export function Footer() {
 
         {/* Contact */}
         <div>
-          <h4 className="font-mono text-xs font-medium uppercase tracking-[0.12em] text-sage mb-4">
+          <h4 className="font-mono text-xs font-medium uppercase tracking-[0.12em] text-court mb-4">
             Contact
           </h4>
           <ul className="space-y-2 text-sm text-paper/70">
