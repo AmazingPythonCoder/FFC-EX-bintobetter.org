@@ -30,7 +30,7 @@ export const metadata: Metadata = pageMetadata({
     "Turning cleaned, sorted plastic waste into 3D printer filament for tools and sensory toys, with Bay Area park and creek cleanups that volunteers can join.",
   image: "/og/eco-filament.jpg",
   imageAlt:
-    "Volunteers bagging litter collected along a creek at a Bin to Better cleanup",
+    "Two cleanup volunteers with a litter grabber and collection bags in a grassy field",
 });
 
 export default function EcoFilamentPage() {
