@@ -139,23 +139,39 @@ export default function Home() {
           </Reveal>
 
           <Reveal delay={620}>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Magnetic>
-                <Button href="#programs" variant="light" withArrow>
+            {/* On a phone the two buttons are too wide to share a row, so
+                they used to wrap into a ragged pair of different widths.
+                Below `sm` they now stack as two full-width, equal targets
+                (44px tall, the minimum comfortable tap size); from `sm` they
+                sit side by side at their natural width as before. */}
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+              <Magnetic className="w-full sm:w-auto">
+                <Button
+                  href="#programs"
+                  variant="light"
+                  withArrow
+                  className="min-h-11 w-full sm:min-h-0 sm:w-auto"
+                >
                   Explore Our Projects
                 </Button>
               </Magnetic>
-              <Button href="/get-involved" variant="onDark">
+              <Button
+                href="/get-involved"
+                variant="onDark"
+                className="min-h-11 w-full sm:min-h-0 sm:w-auto"
+              >
                 Get Involved
               </Button>
             </div>
           </Reveal>
 
-          {/* Impact row */}
+          {/* Impact row. Two columns from the smallest screens up: stacked,
+              the two figures and their 32px gap took about 200px of the
+              first screen to say two numbers. */}
           <Reveal delay={720}>
-            <div className="mt-14 pt-8 relative">
+            <div className="mt-12 pt-8 relative sm:mt-14">
               <DrawLine className="divider-fade absolute left-0 top-0 h-px w-full" delay={120} />
-              <div className="flex flex-wrap gap-x-12 gap-y-8">
+              <div className="grid grid-cols-2 gap-x-6 gap-y-8 sm:flex sm:flex-wrap sm:gap-x-12">
                 {stats.map((s) => (
                   <div key={s.label}>
                     <p className="font-mono text-3xl font-medium tabular-nums text-court sm:text-4xl">
