@@ -5,6 +5,7 @@ import createGlobe, { type COBEOptions } from "cobe"
 import { useMotionValue, useSpring } from "motion/react"
 
 import { cn } from "@/lib/utils"
+import { usePrefersReducedMotion } from "@/lib/usePrefersReducedMotion"
 
 const MOVEMENT_DAMPING = 1400
 
@@ -39,6 +40,12 @@ export function Globe({
   const pointerInteractionMovement = useRef(0)
   // Only run the WebGL render loop while the globe is on (or near) screen.
   const [visible, setVisible] = useState(false)
+  // The spin is driven from requestAnimationFrame, not CSS, so the global
+  // `prefers-reduced-motion` rule in globals.css (which shortens CSS animations
+  // and transitions) never reached it: the globe kept turning, indefinitely,
+  // beside the contact details for visitors who had asked for less motion.
+  // With the preference set it is drawn at rest; dragging still turns it.
+  const reduced = usePrefersReducedMotion()
 
   const r = useMotionValue(0)
   const rs = useSpring(r, {
@@ -98,7 +105,7 @@ export function Globe({
     let frame = 0
     const tick = () => {
       // `=== null` rather than falsy: a pointer at clientX 0 is a real drag.
-      if (pointerInteracting.current === null) phiRef.current += 0.005
+      if (pointerInteracting.current === null && !reduced) phiRef.current += 0.005
       globe.update({
         phi: phiRef.current + rs.get(),
         width: widthRef.current * 2,
@@ -118,7 +125,7 @@ export function Globe({
       window.removeEventListener("resize", onResize)
       canvas.style.opacity = "0"
     }
-  }, [rs, config, visible])
+  }, [rs, config, visible, reduced])
 
   return (
     <div
