@@ -252,11 +252,18 @@ export default function Home() {
         <div className="mt-8 flex flex-col gap-4">
           {programsPreview.map((p, i) => (
             <Reveal key={p.href} delay={i * 80}>
+              {/* The card lifts and glows on hover, which promises a click, but
+                  only the small mono link under the blurb used to respond. The
+                  link's ::after now stretches over the whole card (the card is
+                  `relative`), so anywhere on it goes to the programme, while
+                  the accessible name stays the link's own descriptive text.
+                  Keyboard focus is drawn around the card rather than around
+                  the small link text, so the ring matches the target. */}
               <Card
                 tone="dark"
                 interactive
                 glow
-                className="group/preview relative overflow-hidden"
+                className="group/preview relative overflow-hidden has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-2 has-[a:focus-visible]:outline-court"
               >
                 <span
                   className="divider-fade absolute inset-x-0 top-0 h-px opacity-0 transition-opacity duration-300 group-hover/preview:opacity-100"
@@ -267,11 +274,15 @@ export default function Home() {
                     {String(i + 1).padStart(2, "0")}
                   </span>
                   <div className="flex flex-col gap-3">
-                    <h3 className="text-2xl font-bold text-paper">{p.title}</h3>
-                    <p className="text-sm leading-relaxed text-paper/70">{p.blurb}</p>
+                    <h3 className="text-2xl font-bold text-paper transition-colors duration-200 group-hover/preview:text-court">
+                      {p.title}
+                    </h3>
+                    {/* Capped at a readable measure: on desktop the blurb ran
+                        the full card width, well past 100 characters a line. */}
+                    <p className="max-w-prose text-sm leading-relaxed text-paper/70">{p.blurb}</p>
                     <Link
                       href={p.href}
-                      className="mt-1 inline-flex items-center gap-1 font-mono text-xs font-medium text-court transition-colors hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-court"
+                      className="mt-1 inline-flex items-center gap-1 font-mono text-xs font-medium text-court transition-colors after:absolute after:inset-0 after:content-[''] group-hover/preview:underline focus-visible:outline-none"
                     >
                       {p.cta}
                       <ArrowRight className="size-3.5 transition-transform duration-200 ease-[var(--ease-out-hover)] group-hover/preview:translate-x-[3px]" />
