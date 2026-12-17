@@ -407,6 +407,7 @@ export default function TechToTreasurePage() {
             eyebrow="Project Spotlight"
             title="Tech to Treasure"
             as="h1"
+            standalone
             subtitle="Turning e-waste into educational tools and responsible recycling."
             align="left"
             tone="dark"

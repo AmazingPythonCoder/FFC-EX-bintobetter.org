@@ -46,6 +46,7 @@ export default function Partners() {
             eyebrow="Our Partners"
             title="Partners"
             as="h1"
+            standalone
             subtitle="Our mission wouldn't be possible without the support of our partners. We collaborate with tennis clubs, academies, schools, and animal shelters to collect materials and ensure they are put to good use."
             tone="dark"
             align="left"
