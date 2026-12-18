@@ -66,7 +66,7 @@ export function BackToTop() {
       onClick={() =>
         window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" })
       }
-      className={`fixed bottom-[max(1.25rem,env(safe-area-inset-bottom))] right-5 z-40 inline-flex size-11 items-center justify-center rounded-[3px] border border-paper/15 bg-canvas text-court shadow-[var(--shadow-lift)] transition-[opacity,transform,border-color] duration-200 ease-[var(--ease-out-hover)] hover:-translate-y-[2px] hover:border-court/60 active:scale-[0.96] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-court sm:right-8 ${
+      className={`fixed bottom-[max(1.25rem,env(safe-area-inset-bottom))] right-5 z-40 inline-flex size-11 items-center justify-center rounded-[3px] border border-paper/15 bg-canvas text-court shadow-[var(--shadow-lift)] transition-[opacity,transform,translate,scale,border-color] duration-200 ease-[var(--ease-out-hover)] hover:-translate-y-[2px] hover:border-court/60 active:scale-[0.96] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-court sm:right-8 ${
         visible
           ? "translate-y-0 opacity-100"
           : "pointer-events-none translate-y-2 opacity-0"
