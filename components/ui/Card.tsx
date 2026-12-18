@@ -25,8 +25,8 @@ export function Card({
 
   const motion = interactive
     ? tone === "dark"
-      ? `transition-[transform,box-shadow,border-color] duration-300 ease-[var(--ease-out-hover)] will-change-transform ${darkHover}`
-      : "transition-[transform,box-shadow,border-color] duration-300 ease-[var(--ease-out-hover)] will-change-transform hover:-translate-y-[3px] hover:border-ink/25 hover:shadow-[0_10px_28px_-12px_rgba(0,0,0,0.18)]"
+      ? `transition-[transform,translate,scale,box-shadow,border-color] duration-300 ease-[var(--ease-out-hover)] will-change-transform ${darkHover}`
+      : "transition-[transform,translate,scale,box-shadow,border-color] duration-300 ease-[var(--ease-out-hover)] will-change-transform hover:-translate-y-[3px] hover:border-ink/25 hover:shadow-[0_10px_28px_-12px_rgba(0,0,0,0.18)]"
     : "";
 
   return <div className={`${palette} ${motion} ${className}`}>{children}</div>;

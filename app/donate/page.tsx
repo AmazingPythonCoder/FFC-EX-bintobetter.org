@@ -126,7 +126,7 @@ export default function Donate() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={`Donate $${t.amount}: ${fmt(t.balls)} tennis balls donated to schools in need (opens in a new tab)`}
-                    className={`group relative flex h-full items-center gap-4 rounded-md border px-5 py-4 sm:gap-5 transition-[transform,box-shadow,border-color] duration-300 ease-[var(--ease-out-hover)] hover:-translate-y-[3px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-canvas lg:flex-col lg:items-stretch lg:gap-0 lg:p-6 ${
+                    className={`group relative flex h-full items-center gap-4 rounded-md border px-5 py-4 sm:gap-5 transition-[transform,translate,scale,box-shadow,border-color] duration-300 ease-[var(--ease-out-hover)] hover:-translate-y-[3px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-canvas lg:flex-col lg:items-stretch lg:gap-0 lg:p-6 ${
                       t.featured
                         ? "border-canvas bg-canvas text-paper shadow-[var(--shadow-glow)]"
                         : "border-ink/10 bg-paper text-ink shadow-[0_1px_3px_rgba(0,0,0,0.04)] hover:border-ink/25 hover:shadow-[0_10px_28px_-12px_rgba(0,0,0,0.18)]"
@@ -172,7 +172,7 @@ export default function Donate() {
 
                       <p
                         className={`mt-1 text-xs leading-snug lg:mt-auto lg:pt-5 ${
-                          t.featured ? "text-paper/50" : "text-ink/50"
+                          t.featured ? "text-paper/50" : "text-ink/60"
                         }`}
                       >
                         Enough for {fmt(chairsFor(t.balls))} classroom chairs
@@ -254,7 +254,7 @@ export default function Donate() {
                 <p className="mt-3 flex-1 text-sm leading-relaxed text-paper/70">
                   {donate.tennis.description}
                 </p>
-                <p className="mt-3 text-xs italic text-paper/50">
+                <p className="mt-3 text-xs italic text-paper/60">
                   {donate.tennis.note}
                 </p>
                 <div className="mt-6">

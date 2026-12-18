@@ -126,7 +126,7 @@ export function InstagramEmbeds({ posts }: { posts: InstagramPost[] }) {
           <button
             type="button"
             onClick={() => setLoaded(true)}
-            className="inline-flex items-center rounded-[3px] bg-ink px-5 py-2.5 text-sm font-medium text-paper transition-[transform,filter] duration-200 ease-[var(--ease-out-hover)] hover:-translate-y-[1px] hover:brightness-125 active:translate-y-[1px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+            className="inline-flex items-center rounded-[3px] bg-ink px-5 py-2.5 text-sm font-medium text-paper transition-[transform,translate,scale,filter] duration-200 ease-[var(--ease-out-hover)] hover:-translate-y-[1px] hover:brightness-125 active:translate-y-[1px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
           >
             Show posts from Instagram
           </button>

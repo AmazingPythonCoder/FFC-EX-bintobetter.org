@@ -30,7 +30,7 @@ export function Button({
   className?: string;
 }) {
   const base =
-    "group/btn inline-flex items-center justify-center gap-2 rounded-[3px] px-5 py-2.5 text-sm font-medium transition-[transform,background-color,border-color,box-shadow,color,filter] duration-200 ease-[var(--ease-out-hover)] will-change-transform hover:-translate-y-[1px] active:translate-y-[1px] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2";
+    "group/btn inline-flex items-center justify-center gap-2 rounded-[3px] px-5 py-2.5 text-sm font-medium transition-[transform,translate,scale,background-color,border-color,box-shadow,color,filter] duration-200 ease-[var(--ease-out-hover)] will-change-transform hover:-translate-y-[1px] active:translate-y-[1px] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2";
   const styles = variantStyles[variant];
   const inner = (
     <>

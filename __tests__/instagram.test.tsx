@@ -1,4 +1,4 @@
-import { render, screen, fireEvent } from "@testing-library/react";
+import { render, screen, fireEvent, act } from "@testing-library/react";
 import { describe, it, expect } from "vitest";
 import { InstagramEmbeds } from "@/components/ui/InstagramEmbeds";
 import {
@@ -39,6 +39,37 @@ describe("Instagram embeds", () => {
       expect(frame.getAttribute("src")).toMatch(/^https:\/\/www\.instagram\.com\//);
       expect(frame).toHaveAttribute("title");
     }
+  });
+
+  it("resizes only the embed Instagram measured, and ignores anything else", () => {
+    const { container } = render(<InstagramEmbeds posts={instagramPosts} />);
+    fireEvent.click(screen.getByRole("button", { name: /show posts from instagram/i }));
+    const [first, second] = [...container.querySelectorAll("iframe")];
+    const initial = second.style.height;
+
+    const send = (data: unknown, origin: string, source: Window | null) =>
+      act(() => {
+        window.dispatchEvent(new MessageEvent("message", { data, origin, source }));
+      });
+    const measure = (height: unknown) => JSON.stringify({ type: "MEASURE", details: { height } });
+
+    // Ignored: wrong origin, a source that is not this frame, malformed or
+    // unrelated payloads, and heights that are not positive numbers.
+    send(measure(900), "https://evil.example", first.contentWindow);
+    send(measure(900), "https://www.instagram.com", window);
+    send("not json", "https://www.instagram.com", first.contentWindow);
+    send(JSON.stringify({ type: "OTHER", details: { height: 900 } }), "https://www.instagram.com", first.contentWindow);
+    send(measure(-5), "https://www.instagram.com", first.contentWindow);
+    send(measure("tall"), "https://www.instagram.com", first.contentWindow);
+    expect(first.style.height).toBe(initial);
+
+    // Accepted: Instagram's MEASURE for this frame, as a string or an object.
+    send(measure(731), "https://www.instagram.com", first.contentWindow);
+    expect(first.style.height).toBe("731px");
+    send({ type: "MEASURE", details: { height: 640 } }, "https://www.instagram.com", first.contentWindow);
+    expect(first.style.height).toBe("640px");
+    // ...and only that frame.
+    expect(second.style.height).toBe(initial);
   });
 
   it("builds post and embed URLs for both posts and reels", () => {
