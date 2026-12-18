@@ -1,4 +1,4 @@
-import { render, screen, fireEvent } from "@testing-library/react";
+import { render, screen, fireEvent, within } from "@testing-library/react";
 import { describe, it, expect, beforeAll } from "vitest";
 import { TestimonialSlider } from "@/components/ui/TestimonialSlider";
 
@@ -43,7 +43,11 @@ describe("TestimonialSlider", () => {
     render(<TestimonialSlider items={items} />);
     const dots = screen.getAllByRole("button", { name: /go to testimonial/i });
     fireEvent.click(dots[2]);
-    expect(screen.getByText(/Third quote/)).toBeInTheDocument();
+    // Scope to the visible quote: the slider also renders every quote as an
+    // invisible, aria-hidden sizing copy that holds the panel's height.
+    const active = document.querySelector("blockquote");
+    expect(active).not.toBeNull();
+    expect(within(active as HTMLElement).getByText(/Third quote/)).toBeInTheDocument();
     expect(dots[2]).toHaveAttribute("aria-current", "true");
     expect(dots[0]).not.toHaveAttribute("aria-current");
   });
