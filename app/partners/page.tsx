@@ -91,7 +91,7 @@ export default function Partners() {
       </Section>
 
       {/* ── Business Partners ─────────────────────────────────── */}
-      <Section className="bg-paper">
+      <Section className="bg-paper" continues>
         <Reveal>
           <SectionHeading
             eyebrow="Corporate Partners"
