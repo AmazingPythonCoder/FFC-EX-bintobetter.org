@@ -177,7 +177,7 @@ export default function Home() {
                     <p className="font-mono text-3xl font-medium tabular-nums text-court sm:text-4xl">
                       <StatReveal value={s.value} />
                     </p>
-                    <p className="mt-1.5 font-mono text-xs text-paper/50 uppercase tracking-[0.1em]">
+                    <p className="mt-1.5 font-mono text-xs text-paper/60 uppercase tracking-[0.1em]">
                       {s.label}
                     </p>
                   </div>
@@ -340,7 +340,7 @@ export default function Home() {
               <ul className="mt-4 space-y-5">
                 {upcomingEvents.map((event) => (
                   <li key={event.title}>
-                    <p className="font-mono text-[0.6875rem] font-medium uppercase tracking-[0.12em] text-ink/45">
+                    <p className="font-mono text-[0.6875rem] font-medium uppercase tracking-[0.12em] text-ink/60">
                       {event.branch}
                     </p>
                     <h3 className="mt-1 font-display text-xl font-bold leading-snug text-ink">
@@ -400,7 +400,7 @@ export default function Home() {
                     <p className="font-mono text-xs font-medium uppercase tracking-[0.12em] text-sage">
                       {item.date}
                     </p>
-                    <span className="rounded-[2px] border border-ink/15 px-1.5 py-0.5 font-mono text-[0.625rem] font-medium uppercase tracking-[0.1em] text-ink/50">
+                    <span className="rounded-[2px] border border-ink/15 px-1.5 py-0.5 font-mono text-[0.625rem] font-medium uppercase tracking-[0.1em] text-ink/60">
                       {item.category}
                     </span>
                   </div>
@@ -410,7 +410,7 @@ export default function Home() {
                   <p className="mt-1 text-sm leading-relaxed text-ink/65">
                     {item.result}
                   </p>
-                  <p className="mt-3 font-mono text-[0.6875rem] uppercase tracking-[0.1em] text-ink/40">
+                  <p className="mt-3 font-mono text-[0.6875rem] uppercase tracking-[0.1em] text-ink/60">
                     {item.location}
                   </p>
                 </div>
@@ -499,7 +499,7 @@ export default function Home() {
                 href={`mailto:${site.email}`}
                 className="group flex flex-col gap-1.5 rounded-[3px] border border-paper/15 px-6 py-5 transition-[transform,border-color,box-shadow] duration-200 ease-[var(--ease-out-hover)] will-change-transform hover:-translate-y-[2px] hover:border-court hover:shadow-[var(--shadow-glow)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-court"
               >
-                <span className="font-mono text-xs font-medium uppercase tracking-[0.12em] text-sage">
+                <span className="font-mono text-xs font-medium uppercase tracking-[0.12em] text-court">
                   Email
                 </span>
                 <span className="inline-flex items-center gap-2 text-sm font-medium text-paper transition-colors group-hover:text-court">
@@ -515,7 +515,7 @@ export default function Home() {
                 rel="noopener noreferrer"
                 className="group flex flex-col gap-1.5 rounded-[3px] border border-paper/15 px-6 py-5 transition-[transform,border-color,box-shadow] duration-200 ease-[var(--ease-out-hover)] will-change-transform hover:-translate-y-[2px] hover:border-court hover:shadow-[var(--shadow-glow)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-court"
               >
-                <span className="font-mono text-xs font-medium uppercase tracking-[0.12em] text-sage">
+                <span className="font-mono text-xs font-medium uppercase tracking-[0.12em] text-court">
                   Instagram
                 </span>
                 <span className="inline-flex items-center gap-2 text-sm font-medium text-paper transition-colors group-hover:text-court">
