@@ -128,7 +128,7 @@ export default function Chapter() {
               than with the heading above it. */}
           <Reveal delay={120} className="lg:self-end">
             <aside className="rounded-md border-l-2 border-l-court bg-ink/[0.03] p-6">
-              <h2 className="font-mono text-xs font-medium uppercase tracking-[0.12em] text-sage">
+              <h2 className="font-mono text-xs font-medium uppercase tracking-[0.12em] text-ink">
                 What we provide
               </h2>
               <ul className="mt-4 space-y-3">
