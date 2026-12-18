@@ -86,6 +86,15 @@ export default function Chapter() {
             Want to bring Bin to Better to your own community? Become a Chapter
             Director and lead local collection drives, workshops, and outreach.
           </p>
+          <div className="mt-8">
+            <FormGate
+              href="https://forms.gle/uYgLC6x7NCxwbada9"
+              what="the chapter application"
+              className={`${applyButtonClass} focus-visible:outline-paper`}
+            >
+              Apply to lead a chapter
+            </FormGate>
+          </div>
           <div className="mt-10 max-w-3xl">
             <h2 className="font-display text-2xl font-bold text-paper">
               Where We Are
@@ -106,15 +115,6 @@ export default function Chapter() {
                 </li>
               ))}
             </ul>
-          </div>
-          <div className="mt-8">
-            <FormGate
-              href="https://forms.gle/uYgLC6x7NCxwbada9"
-              what="the chapter application"
-              className={`${applyButtonClass} focus-visible:outline-paper`}
-            >
-              Apply to lead a chapter
-            </FormGate>
           </div>
         </Reveal>
       </Section>
