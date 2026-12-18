@@ -11,7 +11,7 @@ import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Reveal } from "@/components/motion/Reveal";
 import { DiscordButton } from "@/components/ui/DiscordButton";
-import Image from "next/image";
+import { PhotoGrid } from "@/components/ui/PhotoGrid";
 import { pageMetadata } from "@/content/site";
 import { impactTimeline } from "@/content/events";
 
@@ -216,23 +216,7 @@ export default function EcoFilamentPage() {
           />
         </Reveal>
         <Reveal delay={100}>
-          <div className="grid grid-cols-2 gap-4 sm:grid-cols-3">
-            {cleanupPhotos.map((photo) => (
-              <div
-                key={photo.src}
-                className="aspect-[3/4] overflow-hidden border border-paper/15"
-              >
-                <Image
-                  src={photo.src}
-                  alt={photo.alt}
-                  width={900}
-                  height={1200}
-                  sizes="(min-width: 640px) 33vw, 50vw"
-                  className="h-full w-full object-cover"
-                />
-              </div>
-            ))}
-          </div>
+          <PhotoGrid photos={cleanupPhotos} aspect="portrait" tone="dark" />
         </Reveal>
       </Section>
 

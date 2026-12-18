@@ -6,7 +6,7 @@ import {
 } from "@/content/structured-data";
 import { bounceBackFaq, bounceBackFaqSchema } from "@/content/bounce-back-faq";
 import Link from "next/link";
-import Image from "next/image";
+import { PhotoGrid } from "@/components/ui/PhotoGrid";
 import { Nav } from "@/components/layout/Nav";
 import { Footer } from "@/components/layout/Footer";
 import { Section } from "@/components/ui/Section";
@@ -307,23 +307,7 @@ export default function BounceBackPage() {
               ))}
             </div>
           </div>
-          <div className="grid grid-cols-2 gap-4 sm:grid-cols-3">
-            {projectPhotos.map((photo) => (
-              <div
-                key={photo.src}
-                className="aspect-[3/4] overflow-hidden border border-ink/10"
-              >
-                <Image
-                  src={photo.src}
-                  alt={photo.alt}
-                  width={1200}
-                  height={1600}
-                  sizes="(min-width: 640px) 33vw, 50vw"
-                  className="h-full w-full object-cover"
-                />
-              </div>
-            ))}
-          </div>
+          <PhotoGrid photos={projectPhotos} aspect="portrait" />
         </Reveal>
       </Section>
 
