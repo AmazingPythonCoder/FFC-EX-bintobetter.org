@@ -12,11 +12,24 @@ export const metadata: Metadata = pageMetadata({
   route: "/chapter",
   title: "Start a Chapter at Your School",
   description:
-    "Bring Bin to Better to your school or community. Apply to become a Chapter Director and run local tennis-ball collections, e-waste workshops, and cleanups where you live.",
+    "Bring Bin to Better to your school or community. Chapters now run from Mountain House, CA to Kano City and Delhi. Apply to lead local collections, workshops, and cleanups.",
   image: "/og/chapter.jpg",
   imageAlt:
     "Students and parents gathered around a table as a volunteer shows them parts at a Tech to Treasure workshop",
 });
+
+// The newest chapters, as each launch was announced on the organisation's
+// Instagram. Deliberately framed on the page as "newest", not as the full list:
+// the homepage counts 15+ chapters, and listing only these five as though they
+// were all of them would contradict it. Cities only — the student directors
+// are minors and their names are not published here.
+const newestChapters = [
+  { city: "Mountain House, California", note: "Announced September 2026" },
+  { city: "Kano City, Nigeria", note: "Announced September 2026" },
+  { city: "Delhi, India", note: "Announced November 2026" },
+  { city: "San Diego, California", note: "Runs Bounce Back · November 2026" },
+  { city: "College Station, Texas", note: "Runs Bounce Back · December 2026" },
+];
 
 export default function Chapter() {
   return (
@@ -67,6 +80,27 @@ export default function Chapter() {
                 </p>
               </div>
             ))}
+          </div>
+          <div className="mt-10 max-w-3xl">
+            <h2 className="font-display text-2xl font-bold text-paper">
+              Where We Are
+            </h2>
+            <p className="mt-2 text-sm leading-relaxed text-paper/65">
+              Bin to Better started in the San Francisco Bay Area, which is
+              still home base for our collections, workshops, and cleanups.
+              Chapters have since started across the United States and abroad.
+              Our newest:
+            </p>
+            <ul className="mt-4 grid gap-3 sm:grid-cols-2">
+              {newestChapters.map((chapter) => (
+                <li key={chapter.city} className="border-l-2 border-court pl-4">
+                  <p className="font-medium text-paper">{chapter.city}</p>
+                  <p className="mt-0.5 font-mono text-xs text-paper/55">
+                    {chapter.note}
+                  </p>
+                </li>
+              ))}
+            </ul>
           </div>
           <p className="mt-6 max-w-2xl text-sm leading-relaxed text-paper/55">
             Applications are currently open. Reviews are handled by the Bin to
