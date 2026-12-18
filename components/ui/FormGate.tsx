@@ -147,7 +147,7 @@ export function FormGate({
                   No, I am under {MIN_UNSUPERVISED_AGE}
                 </button>
               </div>
-              <p className="mt-5 text-xs leading-relaxed text-ink/50">
+              <p className="mt-5 text-xs leading-relaxed text-ink/60">
                 What we do with what you send is set out in our{" "}
                 <Link
                   href="/privacy-policy/"
