@@ -46,6 +46,7 @@ export default function Partners() {
             eyebrow="Our Partners"
             title="Partners"
             as="h1"
+            standalone
             subtitle="Our mission wouldn't be possible without the support of our partners. We collaborate with tennis clubs, academies, schools, and animal shelters to collect materials and ensure they are put to good use."
             tone="dark"
             align="left"
@@ -270,7 +271,7 @@ export default function Partners() {
                 <CopyEmail
                   tone="dark"
                   className="mt-4"
-                  label="Opens a pre-addressed email, or copy the address:"
+                  label="Click to copy our address:"
                 />
               </div>
             </div>

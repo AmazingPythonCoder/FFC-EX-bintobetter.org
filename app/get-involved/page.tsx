@@ -109,14 +109,26 @@ export default function GetInvolved() {
       </Section>
 
       <Section id="ways" className="bg-paper">
+        {/* Each card spans three rows of the outer grid (title, body, action)
+            and shares them through subgrid, so every card in a row puts its
+            title, its body, and its button on the same lines. With flex and
+            `flex-1` on the body, the buttons only lined up when the actions
+            were the same height; the two email cards carry a hint line under
+            the button, which pushed their buttons up out of line with the
+            cards beside them. Browsers without subgrid fall back to plain
+            stacked rows inside each card. */}
         <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {actions.map((action, i) => (
-            <Reveal key={action.title} delay={i * 50}>
-              <Card tone="light" className="flex h-full flex-col">
+            <Reveal
+              key={action.title}
+              delay={i * 50}
+              className="row-span-3 grid grid-rows-subgrid gap-y-0"
+            >
+              <Card tone="light" className="row-span-3 grid grid-rows-subgrid gap-y-0">
                 <h2 className="font-display text-2xl font-bold text-ink">
                   {action.title}
                 </h2>
-                <p className="mt-3 flex-1 text-sm leading-relaxed text-ink/65">
+                <p className="mt-3 text-sm leading-relaxed text-ink/65">
                   {action.body}
                 </p>
                 <div className="mt-6">
@@ -143,7 +155,7 @@ export default function GetInvolved() {
                       </a>
                       {action.href.startsWith("mailto:") ? (
                         <p className="mt-2 text-xs text-ink/60">
-                          Opens a pre-addressed email to {site.email}
+                          Click to copy {site.email}
                         </p>
                       ) : null}
                     </>

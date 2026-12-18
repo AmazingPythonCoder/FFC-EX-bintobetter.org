@@ -213,7 +213,7 @@ export const teamGroups: TeamGroup[] = [
     members: [
       {
         name: "Yuvraj Dar",
-        role: "Technical Lead",
+        role: "Director of Technology",
         school: "American High School; Grade 12",
         fact: "I am an Eagle Scout.",
         photo: "/members/Yuvraj Dar.webp",

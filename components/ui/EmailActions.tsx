@@ -12,19 +12,19 @@ export type EmailAction = {
 };
 
 /**
- * A row of mailto: buttons that says out loud what it does.
+ * A row of email buttons that says out loud what it does.
  *
- * Each button still opens a prefilled message, because that is the fastest path
- * for the majority who do have a mail client. What changes is that the row is
- * labelled as opening an email app and prints the address underneath, so a
- * visitor whose browser swallows the click can still see where to write. See
- * CopyEmail for why that matters.
+ * The buttons are mailto: links, which MailtoCopy (mounted in the root layout)
+ * turns into "copy the address": a click copies it and pops up a "Copied!"
+ * confirmation with the subject line to use. The row is labelled to match and
+ * prints the address underneath, so the address is never hidden behind a
+ * click. See CopyEmail for why that matters.
  */
 export function EmailActions({
   actions,
   tone = "light",
   className = "",
-  note = "These open a pre-addressed email.",
+  note = "Click to copy our address and the subject line to use.",
 }: {
   actions: EmailAction[];
   tone?: "light" | "dark";

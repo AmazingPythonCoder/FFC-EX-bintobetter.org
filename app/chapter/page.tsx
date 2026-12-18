@@ -15,7 +15,7 @@ export const metadata: Metadata = pageMetadata({
     "Bring Bin to Better to your school or community. Apply to become a Chapter Director and run local tennis-ball collections, e-waste workshops, and cleanups where you live.",
   image: "/og/chapter.jpg",
   imageAlt:
-    "A workshop group seated at picnic tables while an instructor explains a device",
+    "Students and parents gathered around a table as a volunteer shows them parts at a Tech to Treasure workshop",
 });
 
 export default function Chapter() {

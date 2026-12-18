@@ -23,7 +23,7 @@ export const metadata: Metadata = pageMetadata({
     "Teachers can request free repurposed tennis balls for chair legs — quieter classrooms, protected floors. Over 74,000 balls repurposed for schools and shelters.",
   image: "/og/bounce-back.jpg",
   imageAlt:
-    "A Bin to Better volunteer handing a box of repurposed tennis balls to a teacher",
+    "A Bin to Better volunteer and a teacher in front of the Grimmer Elementary welcome banner",
 });
 
 const whatWeDo = [
@@ -75,6 +75,12 @@ export default function BounceBackPage() {
             route: "/bounce-back",
             serviceType: "Material reuse and donation",
             audience: "Teachers, schools, animal shelters, and assisted living centers",
+            // Matches the "Where do you deliver tennis balls?" answer below.
+            areas: [
+              "San Francisco Bay Area, California",
+              "San Diego, California",
+              "College Station, Texas",
+            ],
           }),
         ]}
       />
@@ -169,7 +175,7 @@ export default function BounceBackPage() {
                       interested in participating can visit the{" "}
                       <Link
                         href="/partners"
-                        className="text-court underline-offset-2 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-court"
+                        className="text-court underline underline-offset-4 transition-colors hover:text-paper focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-court"
                       >
                         Partners page
                       </Link>{" "}
@@ -202,7 +208,7 @@ export default function BounceBackPage() {
           {/* Right - impact summary */}
           <Reveal delay={300}>
             <div className="border border-paper/15 bg-field rounded-[3px] p-8 text-center flex min-h-80 flex-col items-center justify-center gap-4">
-              <p className="font-mono text-xs font-medium uppercase tracking-[0.12em] text-sage">
+              <p className="font-mono text-xs font-medium uppercase tracking-[0.12em] text-court">
                 Impact to Date
               </p>
               <p className="font-mono text-[clamp(3rem,8vw,5rem)] font-medium tabular-nums text-court leading-none">
@@ -218,7 +224,7 @@ export default function BounceBackPage() {
                 ].map(([value, label]) => (
                   <div key={label} className="border border-paper/10 p-3">
                     <p className="font-mono text-lg text-court">{value}</p>
-                    <p className="mt-1 text-xs uppercase tracking-[0.1em] text-paper/50">
+                    <p className="mt-1 text-xs uppercase tracking-[0.1em] text-paper/60">
                       {label}
                     </p>
                   </div>
@@ -266,7 +272,7 @@ export default function BounceBackPage() {
                   subject: "Tennis Ball Request for My Classroom",
                 },
               ]}
-              note="This opens a pre-addressed email. You can also write to us directly:"
+              note="Click to copy our address and the subject line to use. You can also write to us directly:"
             />
           </div>
         </Reveal>
