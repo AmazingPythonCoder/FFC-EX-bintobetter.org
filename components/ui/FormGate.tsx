@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import Link from "next/link";
 import { site, MIN_UNSUPERVISED_AGE } from "@/content/site";
 
@@ -39,6 +39,17 @@ export function FormGate({
   const ref = useRef<HTMLDialogElement>(null);
   const [underage, setUnderage] = useState(false);
   const titleId = useId();
+  const titleRef = useRef<HTMLHeadingElement>(null);
+
+  // "No, I am under 13" swaps the dialog's contents, and the button that was
+  // just pressed is part of what gets removed. Focus on a removed element
+  // falls back to <body>, which is outside the modal: a screen reader went
+  // quiet, never read the new heading, and the next Tab started from the top
+  // of a page the modal makes inert. Moving focus to the new heading announces
+  // the change and keeps the user inside the dialog, at its start.
+  useEffect(() => {
+    if (underage) titleRef.current?.focus();
+  }, [underage]);
 
   function open(e: React.MouseEvent<HTMLAnchorElement>) {
     // Let modified clicks (new tab, download, middle click) through untouched —
@@ -74,7 +85,12 @@ export function FormGate({
         className="m-auto w-[min(32rem,calc(100vw-2rem))] rounded-[4px] bg-paper p-0 text-ink backdrop:bg-canvas/70 open:animate-none"
       >
         <div className="p-7">
-          <h2 id={titleId} className="font-display text-2xl font-bold text-ink">
+          <h2
+            id={titleId}
+            ref={titleRef}
+            tabIndex={-1}
+            className="font-display text-2xl font-bold text-ink outline-none"
+          >
             {underage ? "Ask a parent or guardian" : "Before you continue"}
           </h2>
 
@@ -131,7 +147,7 @@ export function FormGate({
                   No, I am under {MIN_UNSUPERVISED_AGE}
                 </button>
               </div>
-              <p className="mt-5 text-xs leading-relaxed text-ink/50">
+              <p className="mt-5 text-xs leading-relaxed text-ink/60">
                 What we do with what you send is set out in our{" "}
                 <Link
                   href="/privacy-policy/"

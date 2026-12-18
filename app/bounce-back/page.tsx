@@ -6,9 +6,10 @@ import {
 } from "@/content/structured-data";
 import { bounceBackFaq, bounceBackFaqSchema } from "@/content/bounce-back-faq";
 import Link from "next/link";
-import Image from "next/image";
+import { PhotoGrid } from "@/components/ui/PhotoGrid";
 import { Nav } from "@/components/layout/Nav";
 import { Footer } from "@/components/layout/Footer";
+import { BackToTop } from "@/components/ui/BackToTop";
 import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { EmailActions } from "@/components/ui/EmailActions";
@@ -23,7 +24,7 @@ export const metadata: Metadata = pageMetadata({
     "Teachers can request free repurposed tennis balls for chair legs — quieter classrooms, protected floors. Over 74,000 balls repurposed for schools and shelters.",
   image: "/og/bounce-back.jpg",
   imageAlt:
-    "A Bin to Better volunteer handing a box of repurposed tennis balls to a teacher",
+    "A Bin to Better volunteer and a teacher in front of the Grimmer Elementary welcome banner",
 });
 
 const whatWeDo = [
@@ -75,6 +76,12 @@ export default function BounceBackPage() {
             route: "/bounce-back",
             serviceType: "Material reuse and donation",
             audience: "Teachers, schools, animal shelters, and assisted living centers",
+            // Matches the "Where do you deliver tennis balls?" answer below.
+            areas: [
+              "San Francisco Bay Area, California",
+              "San Diego, California",
+              "College Station, Texas",
+            ],
           }),
         ]}
       />
@@ -169,7 +176,7 @@ export default function BounceBackPage() {
                       interested in participating can visit the{" "}
                       <Link
                         href="/partners"
-                        className="text-court underline-offset-2 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-court"
+                        className="text-court underline underline-offset-4 transition-colors hover:text-paper focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-court"
                       >
                         Partners page
                       </Link>{" "}
@@ -178,6 +185,29 @@ export default function BounceBackPage() {
                   </li>
                 </ul>
               </div>
+            </Reveal>
+
+            {/* The NBC Bay Area report is about this programme, but it was
+                only reachable from /achievements, which nothing on this page
+                linked to. The sibling programmes had no in-content link
+                either. Link text names the destination, so it still makes
+                sense read out of context. */}
+            <Reveal delay={240}>
+              <p className="text-paper/70 leading-relaxed">
+                NBC Bay Area featured Bounce Back in September 2026:{" "}
+                <Link href="/achievements" className="text-court underline-offset-2 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-court">
+                  see the NBC Bay Area feature and our awards
+                </Link>
+                . Bounce Back is one of three Bin to Better programs, with{" "}
+                <Link href="/tech-to-treasure" className="text-court underline-offset-2 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-court">
+                  Tech to Treasure e-waste workshops
+                </Link>{" "}
+                and{" "}
+                <Link href="/eco-filament" className="text-court underline-offset-2 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-court">
+                  Eco-Filament plastic recycling
+                </Link>
+                .
+              </p>
             </Reveal>
 
             <Reveal delay={280}>
@@ -202,7 +232,7 @@ export default function BounceBackPage() {
           {/* Right - impact summary */}
           <Reveal delay={300}>
             <div className="border border-paper/15 bg-field rounded-[3px] p-8 text-center flex min-h-80 flex-col items-center justify-center gap-4">
-              <p className="font-mono text-xs font-medium uppercase tracking-[0.12em] text-sage">
+              <p className="font-mono text-xs font-medium uppercase tracking-[0.12em] text-court">
                 Impact to Date
               </p>
               <p className="font-mono text-[clamp(3rem,8vw,5rem)] font-medium tabular-nums text-court leading-none">
@@ -218,7 +248,7 @@ export default function BounceBackPage() {
                 ].map(([value, label]) => (
                   <div key={label} className="border border-paper/10 p-3">
                     <p className="font-mono text-lg text-court">{value}</p>
-                    <p className="mt-1 text-xs uppercase tracking-[0.1em] text-paper/50">
+                    <p className="mt-1 text-xs uppercase tracking-[0.1em] text-paper/60">
                       {label}
                     </p>
                   </div>
@@ -266,14 +296,14 @@ export default function BounceBackPage() {
                   subject: "Tennis Ball Request for My Classroom",
                 },
               ]}
-              note="This opens a pre-addressed email. You can also write to us directly:"
+              note="Click to copy our address and the subject line to use. You can also write to us directly:"
             />
           </div>
         </Reveal>
       </Section>
 
       {/* ── Photo Gallery ──────────────────────────────────── */}
-      <Section className="bg-paper">
+      <Section className="bg-paper" continues>
         <Reveal>
           <SectionHeading
             eyebrow="In the Field"
@@ -301,26 +331,11 @@ export default function BounceBackPage() {
               ))}
             </div>
           </div>
-          <div className="grid grid-cols-2 gap-4 sm:grid-cols-3">
-            {projectPhotos.map((photo) => (
-              <div
-                key={photo.src}
-                className="aspect-[3/4] overflow-hidden border border-ink/10"
-              >
-                <Image
-                  src={photo.src}
-                  alt={photo.alt}
-                  width={1200}
-                  height={1600}
-                  sizes="(min-width: 640px) 33vw, 50vw"
-                  className="h-full w-full object-cover"
-                />
-              </div>
-            ))}
-          </div>
+          <PhotoGrid photos={projectPhotos} aspect="portrait" />
         </Reveal>
       </Section>
 
+      <BackToTop />
       </main>
 
 

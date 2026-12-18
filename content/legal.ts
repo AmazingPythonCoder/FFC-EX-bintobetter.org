@@ -20,7 +20,8 @@ export type LegalSection = { heading: string; body: string[] };
 export const cookiePolicy: LegalSection = {
   heading: "Cookies and tracking",
   body: [
-    `This website sets no cookies. It is a static site with no analytics, no advertising or social pixels, no session tracking, and no embedded third-party frames. Nothing here follows you between visits or across other sites, so there is no consent banner to dismiss and nothing to opt out of.`,
+    `This website sets no cookies. It is a static site with no analytics, no advertising or social pixels, and no session tracking, and it loads no third-party frames unless you ask for one. Nothing here follows you between visits or across other sites, so there is no consent banner to dismiss and nothing to opt out of.`,
+    `The one exception is opt-in. The homepage shows a few of our Instagram posts as plain text previews; only if you click "Show posts from Instagram" does the page load those posts from Instagram, which may then set its own cookies under Meta's policy rather than ours.`,
     `Links that leave this site are a different matter. Google Forms, Discord, GitHub, Google Photos, and donation platforms each set their own cookies once you arrive on them, under their own policies rather than ours. Those links are labelled so you can decide before you click.`,
     `Your browser may still store ordinary technical data such as cache entries. That is standard browser behaviour and is not something this site reads or transmits.`,
   ],

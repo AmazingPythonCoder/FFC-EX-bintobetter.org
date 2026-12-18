@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Hanken_Grotesk, DM_Mono, Geist } from "next/font/google";
 import "./globals.css";
 import { cn } from "@/lib/utils";
@@ -6,10 +6,12 @@ import {
   site,
   isProductionSite,
   DEFAULT_OG_IMAGE,
+  THEME_COLOR,
   OG_IMAGE_WIDTH,
   OG_IMAGE_HEIGHT,
 } from "@/content/site";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { MailtoCopy } from "@/components/ui/MailtoCopy";
 import { organizationSchema, websiteSchema } from "@/content/structured-data";
 
 // Body font. `display: "swap"` matches the other two — without it this one
@@ -75,12 +77,23 @@ export const metadata: Metadata = {
   ...(isProductionSite() ? {} : { robots: { index: false, follow: false } }),
 };
 
+// Tints the browser UI (Android address bar, iOS Safari's top bar) to the
+// brand's dark green, matching theme_color in app/manifest.ts.
+export const viewport: Viewport = {
+  themeColor: THEME_COLOR,
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
+    // data-scroll-behavior: globals.css makes in-page anchor links scroll
+    // smoothly; this tells Next 16 to switch that off during route changes,
+    // so moving between pages still starts at the top instantly rather than
+    // gliding up from wherever the last page was scrolled to.
     <html
       lang="en"
+      data-scroll-behavior="smooth"
       className={cn(hanken.variable, dmMono.variable, geist.variable, "font-sans")}
     >
       <body>
@@ -89,6 +102,9 @@ export default function RootLayout({
             rather than repeating (and risking contradicting) it. */}
         <JsonLd data={[organizationSchema, websiteSchema]} />
         {children}
+        {/* Every mailto: link copies the address instead of relying on a mail
+            app being installed. See components/ui/MailtoCopy.tsx. */}
+        <MailtoCopy />
       </body>
     </html>
   );

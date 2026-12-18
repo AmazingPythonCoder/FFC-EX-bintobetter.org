@@ -32,7 +32,7 @@ export function LegalPage({
           <p className="mt-6 text-base leading-relaxed text-paper/70 sm:text-lg">
             {intro}
           </p>
-          <p className="mt-4 font-mono text-xs uppercase tracking-[0.12em] text-paper/45">
+          <p className="mt-4 font-mono text-xs uppercase tracking-[0.12em] text-paper/60">
             Last reviewed {reviewed}
           </p>
 
