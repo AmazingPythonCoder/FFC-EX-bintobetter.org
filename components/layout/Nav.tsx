@@ -100,14 +100,23 @@ export function Nav() {
 
         {/* Desktop links */}
         <div className="hidden items-center gap-6 md:flex">
-          {/* Programs dropdown — opens on hover *and* on click/focus, so it is
+          {/* Programs dropdown — a disclosure: it opens on hover for pointer
+              users and on click / Enter / Space for everyone, so it is
               reachable without a pointer. Closing is handled by Escape, by
-              focus leaving the group, and by navigation. */}
+              focus leaving the group, and by navigation.
+
+              It deliberately does NOT open on focus. It used to, and that made
+              the button fight itself: tabbing onto it expanded the menu, so the
+              Enter press a keyboard or screen-reader user makes to open it
+              collapsed it instead. Escape was broken by the same handler:
+              moving focus from a menu link back to the button is a focus event
+              inside the group, which re-opened the menu Escape had just
+              closed. No `aria-haspopup` either: that announces a menu widget
+              with arrow-key navigation, and this is a plain list of links. */}
           <div
             className="relative"
             onMouseEnter={() => setProgramsOpen(true)}
             onMouseLeave={() => setProgramsOpen(false)}
-            onFocus={() => setProgramsOpen(true)}
             onBlur={(e) => {
               if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
                 setProgramsOpen(false);
@@ -124,7 +133,6 @@ export function Nav() {
               ref={programsButtonRef}
               type="button"
               className="link-underline inline-flex items-center gap-1 text-sm font-medium text-ink transition-colors hover:text-canvas focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-canvas"
-              aria-haspopup="true"
               aria-expanded={programsOpen}
               aria-controls="programs-menu"
               onClick={() => setProgramsOpen((v) => !v)}

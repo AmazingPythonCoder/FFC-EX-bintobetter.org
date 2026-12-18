@@ -71,6 +71,30 @@ describe("Nav", () => {
     expect(toggle).toHaveAttribute("aria-expanded", "true");
   });
 
+  // Opening on focus made Enter collapse the menu a keyboard user had just
+  // reached, since the focus had already expanded it.
+  it("does not expand Programs on focus, so Enter opens it rather than closing it", () => {
+    render(<Nav />);
+    const toggle = within(desktopNav()).getByRole("button", { name: /programs/i });
+    act(() => toggle.focus());
+    expect(toggle).toHaveAttribute("aria-expanded", "false");
+    act(() => toggle.click());
+    expect(toggle).toHaveAttribute("aria-expanded", "true");
+    expect(toggle).not.toHaveAttribute("aria-haspopup");
+  });
+
+  it("closes Programs on Escape from a menu link and keeps it closed", () => {
+    render(<Nav />);
+    const toggle = within(desktopNav()).getByRole("button", { name: /programs/i });
+    act(() => toggle.click());
+    const link = within(desktopNav()).getByRole("link", { name: programLinks[0].label });
+    act(() => link.focus());
+    fireEvent.keyDown(link, { key: "Escape" });
+
+    expect(toggle).toHaveFocus();
+    expect(toggle).toHaveAttribute("aria-expanded", "false");
+  });
+
   it("keeps the collapsed mobile panel out of the tab order", () => {
     const { container } = render(<Nav />);
     const panel = container.querySelector("#mobile-menu");
