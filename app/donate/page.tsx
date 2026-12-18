@@ -112,7 +112,12 @@ export default function Donate() {
             />
           </Reveal>
 
-          <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+          {/* Below lg each tier is a single row (amount, what it buys, arrow)
+              rather than a tall card: five stacked cards came to well over a
+              screen and a half of scrolling on a phone before the note and the
+              next section, and the 2-up tablet grid left the fifth card alone
+              on its own row. From lg the five sit side by side as cards. */}
+          <ul className="grid max-w-2xl gap-3 lg:max-w-none lg:grid-cols-5 lg:gap-4">
             {donate.tiers.map((t, i) => (
               <li key={t.amount} className="h-full">
                 <Reveal delay={i * 70} className="h-full">
@@ -121,14 +126,14 @@ export default function Donate() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={`Donate $${t.amount}: ${fmt(t.balls)} tennis balls donated to schools in need (opens in a new tab)`}
-                    className={`group relative flex h-full flex-col rounded-md border p-6 transition-[transform,box-shadow,border-color] duration-300 ease-[var(--ease-out-hover)] hover:-translate-y-[3px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-canvas ${
+                    className={`group relative flex h-full items-center gap-4 rounded-md border px-5 py-4 sm:gap-5 transition-[transform,box-shadow,border-color] duration-300 ease-[var(--ease-out-hover)] hover:-translate-y-[3px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-canvas lg:flex-col lg:items-stretch lg:gap-0 lg:p-6 ${
                       t.featured
                         ? "border-canvas bg-canvas text-paper shadow-[var(--shadow-glow)]"
                         : "border-ink/10 bg-paper text-ink shadow-[0_1px_3px_rgba(0,0,0,0.04)] hover:border-ink/25 hover:shadow-[0_10px_28px_-12px_rgba(0,0,0,0.18)]"
                     }`}
                   >
                     <p
-                      className={`font-display text-4xl font-bold tracking-tight ${
+                      className={`min-w-[4.75rem] font-display text-3xl font-bold tracking-tight tabular-nums sm:min-w-[5.5rem] lg:min-w-0 lg:text-4xl ${
                         t.featured ? "text-court" : "text-canvas"
                       }`}
                     >
@@ -136,7 +141,7 @@ export default function Donate() {
                     </p>
 
                     <div
-                      className={`my-4 flex items-center gap-2 font-mono text-xs uppercase tracking-[0.12em] ${
+                      className={`my-4 hidden items-center gap-2 font-mono text-xs uppercase tracking-[0.12em] lg:flex ${
                         t.featured ? "text-paper/50" : "text-ink/40"
                       }`}
                       aria-hidden="true"
@@ -146,39 +151,41 @@ export default function Donate() {
                       <span className="h-px flex-1 bg-current" />
                     </div>
 
-                    <p className="flex items-baseline gap-2">
-                      <span className="font-display text-3xl font-bold tracking-tight">
-                        {fmt(t.balls)}
-                      </span>
-                      <TennisIcon
-                        className={`size-5 shrink-0 self-center ${
-                          t.featured ? "text-court" : "text-sage"
+                    <div className="min-w-0 flex-1 lg:flex lg:flex-col">
+                      <p className="flex items-baseline gap-2">
+                        <span className="font-display text-xl font-bold tracking-tight lg:text-3xl">
+                          {fmt(t.balls)}
+                        </span>
+                        <TennisIcon
+                          className={`size-4 shrink-0 self-center lg:size-5 ${
+                            t.featured ? "text-court" : "text-sage"
+                          }`}
+                        />
+                      </p>
+                      <p
+                        className={`mt-0.5 text-sm leading-snug lg:mt-1 ${
+                          t.featured ? "text-paper/80" : "text-ink/70"
                         }`}
-                      />
-                    </p>
-                    <p
-                      className={`mt-1 text-sm leading-snug ${
-                        t.featured ? "text-paper/80" : "text-ink/70"
-                      }`}
-                    >
-                      tennis balls donated to schools in need
-                    </p>
+                      >
+                        tennis balls donated to schools in need
+                      </p>
 
-                    <p
-                      className={`mt-auto pt-5 text-xs leading-snug ${
-                        t.featured ? "text-paper/50" : "text-ink/50"
-                      }`}
-                    >
-                      Enough for {fmt(chairsFor(t.balls))} classroom chairs
-                    </p>
+                      <p
+                        className={`mt-1 text-xs leading-snug lg:mt-auto lg:pt-5 ${
+                          t.featured ? "text-paper/50" : "text-ink/50"
+                        }`}
+                      >
+                        Enough for {fmt(chairsFor(t.balls))} classroom chairs
+                      </p>
+                    </div>
 
                     <span
-                      className={`mt-4 inline-flex items-center gap-1 text-sm font-medium ${
+                      className={`inline-flex shrink-0 items-center gap-1 text-sm font-medium lg:mt-4 ${
                         t.featured ? "text-court" : "text-canvas"
                       }`}
                       aria-hidden="true"
                     >
-                      Give ${fmt(t.amount)}
+                      <span className="hidden lg:inline">Give ${fmt(t.amount)}</span>
                       <span className="transition-transform duration-200 ease-[var(--ease-out-hover)] group-hover:translate-x-[3px]">
                         &rarr;
                       </span>
