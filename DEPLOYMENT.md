@@ -27,7 +27,7 @@ Deploys share the `pages` concurrency group with `cancel-in-progress: false`, so
 
 `post-deploy-smoke.yml` runs after every successful deploy, daily at 05:17 UTC as an uptime check, and on demand from the Actions tab. A manual run can be pointed at a different URL. It:
 
-- Reads the custom domain from the GitHub Pages API and **fails if `public/CNAME` doesn't match it**. This is a configuration drift check: `public/CNAME` tells GitHub Pages which host to serve, but it does not set the origin the build writes into canonical, Open Graph and sitemap URLs. That comes from `NEXT_PUBLIC_SITE_URL` or `PRODUCTION_URL` in `content/site.ts`.
+- Reads the custom domain from the GitHub Pages API and **fails if `public/CNAME` doesn't match it**. This is a configuration drift check only. With this Actions-based Pages deployment, the served hostname is the custom domain set in **Settings → Pages** (the Pages API); the `CNAME` file in the artifact does not configure that binding. Nor does it set the origin the build writes into canonical, Open Graph and sitemap URLs, which comes from `NEXT_PUBLIC_SITE_URL` or `PRODUCTION_URL` in `content/site.ts`.
 - Probes the site over HTTPS for up to 20 minutes, which allows for certificate provisioning.
 - Fails if the page still carries the Free For Charity template's default title.
 - Fetches `sitemap.xml` and checks that every listed URL returns 200.
@@ -64,8 +64,8 @@ NEXT_PUBLIC_SITE_URL=https://example.test pnpm build
 
 ## Custom domain
 
-- `public/CNAME` contains `bintobetter.org`. Don't delete or edit it unless the Pages custom domain is changing too; the smoke test fails on any mismatch.
-- Changing the production domain means changing three things together: the Pages custom domain, `public/CNAME`, and `PRODUCTION_URL` in `content/site.ts`. Updating only the first two leaves canonical and sitemap URLs pointing at the old domain.
+- `public/CNAME` contains `bintobetter.org`. Committing a different value does not move the site; it only makes the smoke test fail on the mismatch. Keep it equal to the Pages custom domain.
+- Changing the production domain means changing three things together: the custom domain in Settings → Pages (this is what actually moves the site), `public/CNAME` (so the drift check passes), and `PRODUCTION_URL` in `content/site.ts`. Updating only the first two leaves canonical and sitemap URLs pointing at the old domain.
 - The domain binding and HTTPS are set under **Settings → Pages**. DNS for `bintobetter.org` is managed outside this repository.
 - `trailingSlash: true` makes every route an `index.html` in its own folder (`/partners/` → `out/partners/index.html`). That is what Pages expects.
 - Old URLs are kept alive by redirect stubs in `public/`: `/workshop/` → `/tech-to-treasure/`, `/privacy/` → `/privacy-policy/`, `/mailing-list/` → `/get-involved/#ways`. Pages can't do server redirects, so these are meta-refresh pages.
