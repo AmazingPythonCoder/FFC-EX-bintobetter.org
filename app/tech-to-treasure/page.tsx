@@ -493,7 +493,7 @@ export default function TechToTreasurePage() {
                 <div className="font-display text-3xl font-bold text-ink sm:text-4xl">
                   {s.value}
                 </div>
-                <div className="mt-1 text-xs text-ink/55 leading-snug">
+                <div className="mt-1 text-xs text-ink/60 leading-snug">
                   {s.label}
                 </div>
               </div>
