@@ -16,7 +16,7 @@
  *                               through e-waste channels with our recycling
  *                               partners" (What We Do)
  *  - how to hear about one    → the Get Involved block and /get-involved
- *  - the bootcamp             → two bootcamps, 150 students, 35+ projects, and
+ *  - the bootcamp             → two bootcamps, 3,000 students, 35+ projects, and
  *                               the public projects repository
  *
  * These strings go verbatim into FAQPage schema, so an overclaim here is
@@ -48,7 +48,7 @@ export const techToTreasureFaq: { question: string; answer: string }[] = [
   {
     question: "Where are the workshops held?",
     answer:
-      "Our in-person sessions have been held in Fremont, California, at 5298 Rancho Del Norte Dr, including outside the red barn at Patterson Ranch. We have also run a virtual workshop online for students who could not attend in person.",
+      "Our in-person sessions have been held in Fremont, California: at 5298 Rancho Del Norte Dr, including outside the red barn at Patterson Ranch, and at the Fremont Main Library on Stevenson Blvd. We have also run a virtual workshop online for students who could not attend in person.",
   },
   {
     question: "What happens to the devices after a workshop?",
@@ -68,7 +68,7 @@ export const techToTreasureFaq: { question: string; answer: string }[] = [
   {
     question: "What is the Tech to Treasure Environmental Bootcamp?",
     answer:
-      "We have run two bootcamps, each with six sessions. Fifty students joined the first and 100 joined the second, building 35+ sustainability projects in total with mentorship running the whole way. The first bootcamp's projects are published in a public GitHub repository, so the code students wrote can be read and built on by anyone, and we will link the second bootcamp's repository once it is ready.",
+      "We have run two bootcamps, each with six sessions, reaching 3,000 students who built 35+ sustainability projects in total with mentorship running the whole way. The first bootcamp's projects are published in a public GitHub repository, so the code students wrote can be read and built on by anyone, and we will link the second bootcamp's repository once it is ready.",
   },
 ];
 

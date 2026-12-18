@@ -120,6 +120,15 @@
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 
+/* In-page links ("Explore Our Projects" → #programs, Donate → #impact, Get
+   Involved → #ways) glide to their section instead of jumping, and land below
+   the sticky nav (h-16, shrinking to h-14 on scroll) rather than under it.
+   The reduced-motion block below turns the glide off. */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 4.5rem;
+}
+
 ::selection {
   background: var(--court);
   color: var(--ink);
@@ -132,10 +141,36 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-h1, h2, h3, h4 {
-  font-family: var(--font-display), system-ui, sans-serif;
-  text-wrap: balance;
-  letter-spacing: -0.02em;
+/* In the base layer, not unlayered. Tailwind v4 emits utilities inside
+   `@layer utilities`, and any unlayered rule beats every layered one regardless
+   of specificity — so while this sat outside a layer, `font-mono` and
+   `tracking-*` on a heading were silently ignored. The small-caps eyebrow
+   headings (`<h3|h4 className="font-mono … tracking-[0.12em]">`) rendered in
+   the display face with negative tracking instead of DM Mono, and every
+   `tracking-tight` heading got -0.02em instead of -0.025em. As a base style
+   these are defaults that a utility class on the element can override. */
+@layer base {
+  h1, h2, h3, h4 {
+    font-family: var(--font-display), system-ui, sans-serif;
+    text-wrap: balance;
+    letter-spacing: -0.02em;
+  }
+}
+
+/* Running text: let the browser rebalance the last few lines of a paragraph
+   so it does not end on a single stranded word. Headings use `balance`
+   above; that evens out every line, which suits two- or three-line titles but
+   is the wrong tool for paragraphs, so body copy gets `pretty`, which only
+   looks at the tail. Unsupported browsers ignore it and wrap as before.
+
+   In the base layer on purpose: `text-wrap` is a shorthand that also sets
+   the wrap mode, so an unlayered rule here would beat any utility class
+   (`whitespace-nowrap`, `text-balance`) put on a paragraph, layers being
+   compared before specificity. In `base`, every utility still wins. */
+@layer base {
+  p, li, blockquote, figcaption, dd {
+    text-wrap: pretty;
+  }
 }
 
 @keyframes marquee {
@@ -215,15 +250,6 @@ h1, h2, h3, h4 {
   100% { transform: translateY(300%); opacity: 0; }
 }
 
-/* Ripple — concentric pulsing rings (Magic UI) */
-@keyframes ripple {
-  0%, 100% { transform: translate(-50%, -50%) scale(1); }
-  50%      { transform: translate(-50%, -50%) scale(0.92); }
-}
-.animate-ripple {
-  animation: ripple 3.2s var(--ease-out-soft) calc(var(--i, 0) * 0.18s) infinite;
-}
-
 /* ── Depth + texture utilities ─────────────────────────────── */
 
 /* Layered radial mesh for dark sections — deep canvas with a soft court glow */
@@ -257,14 +283,14 @@ h1, h2, h3, h4 {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
   }
   .ken-burns {
-    animation: none;
-  }
-  .animate-ripple {
     animation: none;
   }
   .shine {
@@ -311,6 +337,19 @@ h1, h2, h3, h4 {
 @layer base {
   * {
     @apply border-border outline-ring/50;
+  }
+  /* A focus ring every element gets for free. The rule above (shadcn's base)
+     tints the browser's default ring to `--ring` at 50%, a light grey that
+     lands at about 1.5:1 on paper and 2.6:1 on canvas. Anything without its
+     own `focus-visible:outline-*` classes (the mobile menu links, the logo
+     link, a few inline links) was left with a ring keyboard users could barely
+     see. `currentColor` is the element's own text colour, which already has
+     to contrast with whatever it sits on, so the ring is legible on light and
+     dark bands alike. Components that set their own outline colour still win:
+     utilities are a later layer than base. */
+  :focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
   }
   body {
     @apply bg-background text-foreground;

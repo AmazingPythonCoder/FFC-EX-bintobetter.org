@@ -14,6 +14,9 @@
  *                               classroom; the events log records drops from
  *                               250 to 4,000
  *  - how to ask               → the existing "Request Tennis Balls" mailto
+ *  - where                     → Bay Area collection partners (Partners page);
+ *                               the San Diego and College Station chapters,
+ *                               announced in Nov/Dec 2026, run Bounce Back
  *
  * Anything not evidenced on the site is phrased as "contact us" rather than
  * promised. In particular the cost and the cutting/installing answers describe
@@ -47,7 +50,7 @@ export const bounceBackFaq: { question: string; answer: string }[] = [
   {
     question: "Where do you deliver tennis balls?",
     answer:
-      "Bounce Back operates in the San Francisco Bay Area, and our collection partners are tennis clubs and academies across the region. If you are outside that area, email us anyway — we can talk about shipping or about starting a chapter near you.",
+      "Bounce Back started in the San Francisco Bay Area, where our collection partners are tennis clubs and academies across the region. Our chapters in San Diego, California and College Station, Texas run Bounce Back too. If you are somewhere else, email us anyway — we can talk about shipping or about starting a chapter near you.",
   },
   {
     question: "My tennis club has used balls. How do we donate them?",

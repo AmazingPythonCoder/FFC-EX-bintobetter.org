@@ -1,8 +1,9 @@
 /**
- * Logos in the partner wall. `name` becomes the image alt text; the extracted
- * logos below have no confirmed organisation name yet, so they stay decorative
- * (empty alt) rather than repeating "Partner logo" fourteen times to a screen
- * reader. Fill in a `name` as each one is identified.
+ * Logos in the partner wall. `name` is printed as the caption under the logo,
+ * and that caption is what screen readers read: the logo image itself has
+ * empty alt, so the name is not announced twice. The extracted logos below
+ * without a `name` have no confirmed organisation name yet, so they show no
+ * caption and stay decorative. Fill in a `name` as each one is identified.
  *
  * Sun Dragon Computers and eWasteDirect are intentionally absent — they get a
  * full write-up in `corporatePartners` further down this file, and listing them
@@ -16,7 +17,7 @@ export const partnerLogos: { src: string; name?: string }[] = [
   { src: "/partners-logos/page-23-xref-91.webp", name: "Lifetime Activities" },
   { src: "/partners-logos/page-23-xref-92.webp", name: "Kim Grant Tennis Academy" },
   { src: "/partners-logos/page-23-xref-94.webp", name: "Cupertino Hills Swim and Racquet Club" },
-  { src: "/partners-logos/page-24-xref-97.webp" },
+  { src: "/partners-logos/page-24-xref-97.webp", name: "San José Swim & Racquet Club" },
   { src: "/partners-logos/page-24-xref-99.webp", name: "Kona Kai Swim and Racquet Club" },
   { src: "/partners-logos/page-25-xref-102.webp", name: "Allie's Doggie Day Camp" },
   { src: "/partners-logos/page-26-xref-105.webp", name: "Lucky Buddies Pet Sitting" },

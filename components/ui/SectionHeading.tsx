@@ -13,6 +13,14 @@ interface SectionHeadingProps {
    * strongest on-page relevance signal.
    */
   as?: "h1" | "h2";
+  /**
+   * Set when the heading is the only thing in its section, as on the
+   * heading-only page heroes. The default bottom margin spaces the heading
+   * from whatever follows it; with nothing following, it just added 40px to
+   * the section's own bottom padding, so those heroes sat visibly lower in
+   * their band (96px above the eyebrow, 136px below the subtitle).
+   */
+  standalone?: boolean;
 }
 
 export function SectionHeading({
@@ -22,6 +30,7 @@ export function SectionHeading({
   align = "left",
   tone = "light",
   as: Heading = "h2",
+  standalone = false,
 }: SectionHeadingProps) {
   const alignClass =
     align === "left"
@@ -36,7 +45,7 @@ export function SectionHeading({
   const subtitleColor = tone === "dark" ? "text-paper/70" : "text-ink/60";
 
   return (
-    <div className={`mb-10 ${alignClass}`}>
+    <div className={`${standalone ? "" : "mb-10"} ${alignClass}`}>
       {eyebrow && (
         <div
           className={`mb-3 flex items-center gap-3 ${align === "center" ? "justify-center" : ""}`}
