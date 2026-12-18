@@ -1,4 +1,4 @@
-import { render, screen, within } from "@testing-library/react";
+import { render, screen, within, fireEvent } from "@testing-library/react";
 import { act } from "react";
 import { describe, it, expect } from "vitest";
 import { Nav } from "@/components/layout/Nav";
@@ -76,5 +76,23 @@ describe("Nav", () => {
     const panel = container.querySelector("#mobile-menu");
     expect(panel).toBeInTheDocument();
     expect(panel).toHaveAttribute("inert");
+  });
+
+  it("closes the mobile menu on Escape and returns focus to its toggle", () => {
+    const { container } = render(<Nav />);
+    const toggle = screen.getByRole("button", { name: /toggle menu/i });
+    act(() => toggle.click());
+    expect(toggle).toHaveAttribute("aria-expanded", "true");
+
+    // Focus is typically on a link inside the panel when Escape is pressed.
+    const firstLink = container.querySelector<HTMLAnchorElement>("#mobile-menu a");
+    act(() => firstLink?.focus());
+    act(() => {
+      fireEvent.keyDown(document.activeElement ?? document, { key: "Escape" });
+    });
+
+    expect(toggle).toHaveAttribute("aria-expanded", "false");
+    expect(container.querySelector("#mobile-menu")).toHaveAttribute("inert");
+    expect(toggle).toHaveFocus();
   });
 });
