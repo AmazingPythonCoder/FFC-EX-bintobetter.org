@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, it, expect, vi } from "vitest";
 import { TestimonialSlider } from "@/components/ui/TestimonialSlider";
 
@@ -29,8 +29,12 @@ function stubReducedMotion(reduce: boolean) {
   );
 }
 
-const quote = (text: string) => screen.queryByText(text, { exact: false });
-const liveRegion = () => screen.getByText(/First quote|Second quote|Third quote/).closest("[aria-live]");
+// The slider also lays out every quote as an invisible, aria-hidden sizer
+// that fixes the panel's height, so text queries are scoped to the slide on
+// show: the one <blockquote>.
+const slide = () => document.querySelector("blockquote") as HTMLElement;
+const quote = (text: string) => within(slide()).queryByText(text, { exact: false });
+const liveRegion = () => slide().closest("[aria-live]");
 
 beforeEach(() => {
   vi.useFakeTimers();
@@ -46,8 +50,8 @@ describe("TestimonialSlider navigation", () => {
   it("shows the first testimonial with its author and role", () => {
     render(<TestimonialSlider items={items} />);
     expect(quote("First quote")).toBeInTheDocument();
-    expect(screen.getByText("Ada")).toBeInTheDocument();
-    expect(screen.getByText("Teacher")).toBeInTheDocument();
+    expect(within(slide()).getByText("Ada")).toBeInTheDocument();
+    expect(within(slide()).getByText("Teacher")).toBeInTheDocument();
     expect(quote("Second quote")).toBeNull();
   });
 
