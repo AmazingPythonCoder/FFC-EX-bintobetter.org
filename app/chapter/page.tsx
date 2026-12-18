@@ -141,7 +141,9 @@ export default function Chapter() {
               </h2>
             </Reveal>
 
-            <ol className="mt-8 grid gap-px overflow-hidden rounded-md border border-ink/10 bg-ink/10 md:grid-cols-3">
+            {/* role="list": Tailwind removes list markers, and Safari/VoiceOver then
+                drops list semantics; the explicit role restores them. */}
+            <ol role="list" className="mt-8 grid gap-px overflow-hidden rounded-md border border-ink/10 bg-ink/10 md:grid-cols-3">
               {steps.map((step, i) => (
                 <li key={step.title} className="h-full">
                   <Reveal delay={i * 70} className="h-full">
@@ -172,7 +174,7 @@ export default function Chapter() {
               <h2 className="font-mono text-xs font-medium uppercase tracking-[0.12em] text-ink">
                 What we provide
               </h2>
-              <ul className="mt-4 space-y-3">
+              <ul role="list" className="mt-4 space-y-3">
                 {support.map((item) => (
                   <li key={item} className="flex items-start gap-3 text-sm text-ink/80">
                     <svg
