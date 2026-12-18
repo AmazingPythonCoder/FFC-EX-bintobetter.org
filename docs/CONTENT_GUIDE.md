@@ -41,7 +41,7 @@ To add someone, copy an existing member block inside the right group and change 
 
 - **Photo:** put a square-ish headshot in `public/members/`. It shows as a 176px circle. Large photos should be shrunk (see [Photos](#photos) below).
 - **`imagePosition`** (optional) moves the crop if a face sits off-centre, for example `imagePosition: "center 30%"` to show more of the top. See Hala Amer's entry for an example.
-- To remove someone, delete their whole `{ … },` block and their photo file.
+- To remove someone, delete their whole `{ … },` block. Some people appear in more than one group and share one photo (Clovis Zhang and Yuvraj Dar do today), so delete the photo file only if no other entry in `content/team.ts` still uses it.
 
 ### Impact timeline: `content/events.ts` → `impactTimeline`
 
@@ -103,7 +103,7 @@ Photo galleries aren't in `content/`. The program page photos are listed near th
 
 Everything in `public/` is downloaded as-is by visitors, so a 5 MB phone photo stays 5 MB. Before committing large photos:
 
-- If you can run commands (see below), drop the `.jpg` or `.png` into `public/members/`, `public/partners-logos/` or `public/bounce-back-logos/` and run `pnpm optimize:images`. It shrinks each one to WebP and deletes the original. Then refer to the `.webp` name in `content/`.
+- If you can run commands (see below), drop the `.jpg` or `.png` into `public/members/`, `public/partners-logos/` or `public/bounce-back-logos/` and run `pnpm optimize:images`. It shrinks each one to WebP and deletes the original, then prints what it did for each file. If a line says `kept`, WebP would not have been smaller, so the original stays and is the file to use. Refer in `content/` to the filename the script left in the folder (usually the `.webp`).
 - Otherwise, resize the photo before uploading (around 500px wide is plenty for a headshot) and say in the pull request that it's unoptimized. A maintainer can run the script.
 
 Every photo of a person needs alt text that describes it, where the code asks for one (`alt`, or `name` for logos).
@@ -127,7 +127,7 @@ The test names describe the rule. The ones content edits most often trip:
 - **"every page renders exactly one h1"**: a page gained or lost its main heading.
 - **"the … FAQ schema matches the questions rendered on the page"**: the FAQ data and the page disagree. Edit the FAQ file rather than the page.
 - **"no analytics, pixel, or embed exists…"**: something added a tracker, an `<iframe>` or browser storage. Embeds (videos, maps, social posts) can't be pasted in; ask a maintainer.
-- **"names no sponsoring entity or tax ID…"**: the site must not name a fiscal sponsor or tax ID. The donate page explains why.
+- **"names no sponsoring entity or tax ID…"**: the site must not mention Free For Charity, a tax ID or EIN, or 501(c) status. The existing note on the donate page that PledgeIt's checkout may show Ecologistics as the fiscal sponsor is intentional donor information, so leave it in place.
 
 A photo that shows as broken on the preview or live site usually means its path in `content/` doesn't match the file in `public/`. Check spelling, spaces, capitals and the extension (`.webp` vs `.png`). The tests don't catch this.
 
