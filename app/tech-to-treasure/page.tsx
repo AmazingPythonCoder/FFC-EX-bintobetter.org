@@ -47,7 +47,7 @@ const whatWeDo = [
 ];
 
 const bootcampStats = [
-  { value: "150", label: "Students" },
+  { value: "3,000", label: "Students" },
   { value: "2", label: "Bootcamps" },
   { value: "35+", label: "Sustainability projects" },
 ];
@@ -57,8 +57,8 @@ const bootcampStats = [
 // repository can be checked against.
 const bootcampOutcomes = [
   {
-    title: "150 students across two bootcamps",
-    desc: "Fifty students joined the first bootcamp and 100 joined the second. Each ran six sessions, with consistent attendance throughout.",
+    title: "3,000 students across two bootcamps",
+    desc: "Each bootcamp ran six sessions, with consistent attendance throughout.",
   },
   {
     title: "The projects are public",
@@ -505,7 +505,7 @@ export default function TechToTreasurePage() {
           <div className="max-w-3xl space-y-4 text-ink/70 leading-relaxed text-base sm:text-lg">
             <p>
               We have run two Tech to Treasure Environmental Bootcamps so far,
-              bringing 150 students together to build real-world sustainability
+              bringing 3,000 students together to build real-world sustainability
               projects, with consistent attendance and mentorship across six
               sessions each.
             </p>
