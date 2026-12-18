@@ -3,6 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { Nav } from "@/components/layout/Nav";
 import { Footer } from "@/components/layout/Footer";
+import { BackToTop } from "@/components/ui/BackToTop";
 import { Section } from "@/components/ui/Section";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
@@ -18,6 +19,8 @@ import { DotPattern } from "@/components/ui/dot-pattern";
 import { Globe } from "@/components/ui/globe";
 import { ArrowRight } from "@/components/ui/icons";
 import { TestimonialSlider } from "@/components/ui/TestimonialSlider";
+import { InstagramEmbeds } from "@/components/ui/InstagramEmbeds";
+import { instagramPosts } from "@/content/instagram";
 import { Highlighter } from "@/components/ui/highlighter"
 import { site, pageMetadata } from "@/content/site";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -37,7 +40,7 @@ export const metadata: Metadata = pageMetadata({
   route: "/",
   title: "Turning Waste into Opportunity in the Bay Area",
   description:
-    "Student-led reuse in the Bay Area: free tennis balls for classroom chair legs, hands-on e-waste workshops, and plastic recycled into 3D printer filament.",
+    "Student-led reuse from the Bay Area to 15+ chapters internationally: free tennis balls for classroom chair legs, hands-on e-waste workshops, and plastic made into 3D filament.",
 });
 
 // Program photos shown as a compact 2-column bento under the mission heading.
@@ -57,14 +60,14 @@ export const metadata: Metadata = pageMetadata({
 const missionPhotos = [
   {
     src: "/bounce-back-logos/page-30-xref-120.webp",
-    alt: "Repurposed tennis balls ready for donation",
+    alt: "Two volunteers fitting cut tennis balls onto the legs of a classroom chair",
     span: "col-span-1 row-span-1",
     sizes: "(max-width: 1024px) 45vw, 18vw",
     position: "object-top",
   },
   {
     src: "/bounce-back-logos/page-31-xref-123.webp",
-    alt: "Loading collected materials at a community collection drive",
+    alt: "A volunteer emptying boxes of used tennis balls into collection bags beside a loaded car",
     span: "col-span-1 row-span-2",
     sizes: "(max-width: 1024px) 45vw, 18vw",
     position: "object-top",
@@ -78,7 +81,7 @@ const missionPhotos = [
   },
   {
     src: "/bounce-back-logos/page-29-xref-117.webp",
-    alt: "Sorting and preparing collected tennis balls for reuse",
+    alt: "Two volunteers and a teacher holding up a bag of tennis balls delivered to his classroom",
     span: "col-span-2 row-span-1",
     sizes: "(max-width: 1024px) 92vw, 38vw",
     position: "object-top",
@@ -137,29 +140,45 @@ export default function Home() {
           </Reveal>
 
           <Reveal delay={620}>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Magnetic>
-                <Button href="#programs" variant="light" withArrow>
+            {/* On a phone the two buttons are too wide to share a row, so
+                they used to wrap into a ragged pair of different widths.
+                Below `sm` they now stack as two full-width, equal targets
+                (44px tall, the minimum comfortable tap size); from `sm` they
+                sit side by side at their natural width as before. */}
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+              <Magnetic className="w-full sm:w-auto">
+                <Button
+                  href="#programs"
+                  variant="light"
+                  withArrow
+                  className="min-h-11 w-full sm:min-h-0 sm:w-auto"
+                >
                   Explore Our Projects
                 </Button>
               </Magnetic>
-              <Button href="/get-involved" variant="onDark">
+              <Button
+                href="/get-involved"
+                variant="onDark"
+                className="min-h-11 w-full sm:min-h-0 sm:w-auto"
+              >
                 Get Involved
               </Button>
             </div>
           </Reveal>
 
-          {/* Impact row */}
+          {/* Impact row. Two columns from the smallest screens up: stacked,
+              the two figures and their 32px gap took about 200px of the
+              first screen to say two numbers. */}
           <Reveal delay={720}>
-            <div className="mt-14 pt-8 relative">
+            <div className="mt-12 pt-8 relative sm:mt-14">
               <DrawLine className="divider-fade absolute left-0 top-0 h-px w-full" delay={120} />
-              <div className="flex flex-wrap gap-x-12 gap-y-8">
+              <div className="grid grid-cols-2 gap-x-6 gap-y-8 sm:flex sm:flex-wrap sm:gap-x-12">
                 {stats.map((s) => (
                   <div key={s.label}>
                     <p className="font-mono text-3xl font-medium tabular-nums text-court sm:text-4xl">
                       <StatReveal value={s.value} />
                     </p>
-                    <p className="mt-1.5 font-mono text-xs text-paper/50 uppercase tracking-[0.1em]">
+                    <p className="mt-1.5 font-mono text-xs text-paper/60 uppercase tracking-[0.1em]">
                       {s.label}
                     </p>
                   </div>
@@ -250,11 +269,18 @@ export default function Home() {
         <div className="mt-8 flex flex-col gap-4">
           {programsPreview.map((p, i) => (
             <Reveal key={p.href} delay={i * 80}>
+              {/* The card lifts and glows on hover, which promises a click, but
+                  only the small mono link under the blurb used to respond. The
+                  link's ::after now stretches over the whole card (the card is
+                  `relative`), so anywhere on it goes to the programme, while
+                  the accessible name stays the link's own descriptive text.
+                  Keyboard focus is drawn around the card rather than around
+                  the small link text, so the ring matches the target. */}
               <Card
                 tone="dark"
                 interactive
                 glow
-                className="group/preview relative overflow-hidden"
+                className="group/preview relative overflow-hidden has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-2 has-[a:focus-visible]:outline-court"
               >
                 <span
                   className="divider-fade absolute inset-x-0 top-0 h-px opacity-0 transition-opacity duration-300 group-hover/preview:opacity-100"
@@ -265,11 +291,15 @@ export default function Home() {
                     {String(i + 1).padStart(2, "0")}
                   </span>
                   <div className="flex flex-col gap-3">
-                    <h3 className="text-2xl font-bold text-paper">{p.title}</h3>
-                    <p className="text-sm leading-relaxed text-paper/70">{p.blurb}</p>
+                    <h3 className="text-2xl font-bold text-paper transition-colors duration-200 group-hover/preview:text-court">
+                      {p.title}
+                    </h3>
+                    {/* Capped at a readable measure: on desktop the blurb ran
+                        the full card width, well past 100 characters a line. */}
+                    <p className="max-w-prose text-sm leading-relaxed text-paper/70">{p.blurb}</p>
                     <Link
                       href={p.href}
-                      className="mt-1 inline-flex items-center gap-1 font-mono text-xs font-medium text-court transition-colors hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-court"
+                      className="mt-1 inline-flex items-center gap-1 font-mono text-xs font-medium text-court transition-colors after:absolute after:inset-0 after:content-[''] group-hover/preview:underline focus-visible:outline-none"
                     >
                       {p.cta}
                       <ArrowRight className="size-3.5 transition-transform duration-200 ease-[var(--ease-out-hover)] group-hover/preview:translate-x-[3px]" />
@@ -311,7 +341,7 @@ export default function Home() {
               <ul className="mt-4 space-y-5">
                 {upcomingEvents.map((event) => (
                   <li key={event.title}>
-                    <p className="font-mono text-[0.6875rem] font-medium uppercase tracking-[0.12em] text-ink/45">
+                    <p className="font-mono text-[0.6875rem] font-medium uppercase tracking-[0.12em] text-ink/60">
                       {event.branch}
                     </p>
                     <h3 className="mt-1 font-display text-xl font-bold leading-snug text-ink">
@@ -340,21 +370,25 @@ export default function Home() {
           <Reveal delay={60}>
             <Card tone="light" className="h-full">
               <p className="font-mono text-xs font-medium uppercase tracking-[0.12em] text-sage">
-                Award
+                Latest award
               </p>
-              <h3 className="mt-3 font-display text-2xl font-bold text-ink">
-                2026 CRRA Outstanding School Recycling Program Award
+              <h3 className="mt-3 font-display text-2xl font-bold text-ink text-balance">
+                2026 UNA-USA East Bay Global Citizen Award
               </h3>
               <p className="mt-3 text-sm leading-relaxed text-ink/65">
-                Presented by the California Resource Recovery Association
-                (CRRA), recognizing student-led reuse, recycling, and community
-                education work.
+                The first high school nonprofit ever to receive it, selected
+                from more than 800 nonprofits across the award&apos;s 21-year
+                history.
+              </p>
+              <p className="mt-3 text-sm leading-relaxed text-ink/65">
+                Also in 2026: the CRRA Outstanding School Recycling Program
+                Award and a letter of recognition from the White House.
               </p>
               <Link
                 href="/achievements"
                 className="mt-5 inline-flex font-mono text-xs font-medium uppercase tracking-[0.12em] text-sage underline underline-offset-4 transition-colors hover:text-canvas focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
               >
-                View Awards
+                View all awards
               </Link>
             </Card>
           </Reveal>
@@ -367,7 +401,7 @@ export default function Home() {
                     <p className="font-mono text-xs font-medium uppercase tracking-[0.12em] text-sage">
                       {item.date}
                     </p>
-                    <span className="rounded-[2px] border border-ink/15 px-1.5 py-0.5 font-mono text-[0.625rem] font-medium uppercase tracking-[0.1em] text-ink/50">
+                    <span className="rounded-[2px] border border-ink/15 px-1.5 py-0.5 font-mono text-[0.625rem] font-medium uppercase tracking-[0.1em] text-ink/60">
                       {item.category}
                     </span>
                   </div>
@@ -377,7 +411,7 @@ export default function Home() {
                   <p className="mt-1 text-sm leading-relaxed text-ink/65">
                     {item.result}
                   </p>
-                  <p className="mt-3 font-mono text-[0.6875rem] uppercase tracking-[0.1em] text-ink/40">
+                  <p className="mt-3 font-mono text-[0.6875rem] uppercase tracking-[0.1em] text-ink/60">
                     {item.location}
                   </p>
                 </div>
@@ -395,7 +429,7 @@ export default function Home() {
       </Section>
 
       {/* ── Testimonials ──────────────────────────────────────── */}
-      <Section id="testimonials" className="bg-paper">
+      <Section id="testimonials" className="bg-paper" continues>
         <Reveal>
           <SectionHeading
             eyebrow="Community Voice"
@@ -404,12 +438,30 @@ export default function Home() {
             align="left"
           />
         </Reveal>
+        {/* The slider draws its own card around the quote. It used to sit
+            inside a second bordered card here as well, which on a phone
+            spent 48px of a 327px column on nested padding and squeezed the
+            quote to about 210px wide. */}
         <Reveal delay={80}>
-          <div className="relative rounded-md border border-ink/10 bg-paper p-6 shadow-[0_1px_3px_rgba(0,0,0,0.04)] sm:p-8">
-            <div className="relative">
-              <TestimonialSlider items={testimonials} />
-            </div>
+          <div className="max-w-4xl">
+            <TestimonialSlider items={testimonials} />
           </div>
+        </Reveal>
+      </Section>
+
+      {/* ── Instagram ─────────────────────────────────────────── */}
+      <Section id="instagram" className="border-t border-ink/10 bg-paper">
+        <Reveal>
+          <SectionHeading
+            eyebrow="Follow Along"
+            title="From Our Instagram"
+            subtitle="Awards, workshops, cleanups, and new chapters, as they happen."
+            tone="light"
+            align="left"
+          />
+        </Reveal>
+        <Reveal delay={80}>
+          <InstagramEmbeds posts={instagramPosts} />
         </Reveal>
       </Section>
 
@@ -450,7 +502,7 @@ export default function Home() {
                 href={`mailto:${site.email}`}
                 className="group flex flex-col gap-1.5 rounded-[3px] border border-paper/15 px-6 py-5 transition-[transform,translate,scale,border-color,box-shadow] duration-200 ease-[var(--ease-out-hover)] will-change-transform hover:-translate-y-[2px] hover:border-court hover:shadow-[var(--shadow-glow)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-court"
               >
-                <span className="font-mono text-xs font-medium uppercase tracking-[0.12em] text-sage">
+                <span className="font-mono text-xs font-medium uppercase tracking-[0.12em] text-court">
                   Email
                 </span>
                 <span className="inline-flex items-center gap-2 text-sm font-medium text-paper transition-colors group-hover:text-court">
@@ -466,7 +518,7 @@ export default function Home() {
                 rel="noopener noreferrer"
                 className="group flex flex-col gap-1.5 rounded-[3px] border border-paper/15 px-6 py-5 transition-[transform,translate,scale,border-color,box-shadow] duration-200 ease-[var(--ease-out-hover)] will-change-transform hover:-translate-y-[2px] hover:border-court hover:shadow-[var(--shadow-glow)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-court"
               >
-                <span className="font-mono text-xs font-medium uppercase tracking-[0.12em] text-sage">
+                <span className="font-mono text-xs font-medium uppercase tracking-[0.12em] text-court">
                   Instagram
                 </span>
                 <span className="inline-flex items-center gap-2 text-sm font-medium text-paper transition-colors group-hover:text-court">
@@ -479,6 +531,7 @@ export default function Home() {
         </div>
       </Section>
 
+      <BackToTop />
       </main>
 
 

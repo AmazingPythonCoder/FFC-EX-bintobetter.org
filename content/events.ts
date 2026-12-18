@@ -46,40 +46,40 @@ export const sponsorTiers: SponsorTier[] = [
     label: "Tier 1",
     size: "xl",
     sponsors: [
-      { name: "Glid Tech", src: "/sponsors/image8.png", href: "https://www.glidtech.us/" },
-      { name: "Wolfram", src: "/sponsors/image12.png", href: "https://www.wolfram.com/" },
+      { name: "Glid Tech", src: "/sponsors/image8.webp", href: "https://www.glidtech.us/" },
+      { name: "Wolfram", src: "/sponsors/image12.webp", href: "https://www.wolfram.com/" },
     ],
   },
   {
     label: "Tier 2",
     size: "lg",
     sponsors: [
-      { name: "YRI Science", src: "/sponsors/image13.png", href: "https://www.yriscience.com" },
-      { name: "Momen", src: "/sponsors/image5.png", href: "https://momen.app/" },
-      { name: "CodeCrafters", src: "/sponsors/image10.png", href: "https://codecrafters.io/" },
-      { name: "Featherless AI", src: "/sponsors/image9.png", href: "https://featherless.ai/" },
-      { name: "Mobbin", src: "/sponsors/image4.png", href: "https://mobbin.com" },
+      { name: "YRI Science", src: "/sponsors/image13.webp", href: "https://www.yriscience.com" },
+      { name: "Momen", src: "/sponsors/image5.webp", href: "https://momen.app/" },
+      { name: "CodeCrafters", src: "/sponsors/image10.webp", href: "https://codecrafters.io/" },
+      { name: "Featherless AI", src: "/sponsors/image9.webp", href: "https://featherless.ai/" },
+      { name: "Mobbin", src: "/sponsors/image4.webp", href: "https://mobbin.com" },
     ],
   },
   {
     label: "Tier 3",
     size: "md",
     sponsors: [
-      { name: "CleanShot X", src: "/sponsors/image20.png", href: "https://cleanshot.com/" },
-      { name: "Relay.app", src: "/sponsors/image19.png", href: "https://relay.app" },
-      { name: "NordPass", src: "/sponsors/image3.png", href: "https://nordpass.com/" },
-      { name: "NordVPN", src: "/sponsors/image6.png", href: "https://nordvpn.com/" },
-      { name: "NordProtect", src: "/sponsors/image14.png", href: "https://nordprotect.com" },
-      { name: "Saily", src: "/sponsors/image2.png", href: "https://saily.com" },
+      { name: "CleanShot X", src: "/sponsors/image20.webp", href: "https://cleanshot.com/" },
+      { name: "Relay.app", src: "/sponsors/image19.webp", href: "https://relay.app" },
+      { name: "NordPass", src: "/sponsors/image3.webp", href: "https://nordpass.com/" },
+      { name: "NordVPN", src: "/sponsors/image6.webp", href: "https://nordvpn.com/" },
+      { name: "NordProtect", src: "/sponsors/image14.webp", href: "https://nordprotect.com" },
+      { name: "Saily", src: "/sponsors/image2.webp", href: "https://saily.com" },
     ],
   },
   {
     label: "Tier 4",
     size: "sm",
     sponsors: [
-      { name: "Incogni", src: "/sponsors/image11.png", href: "https://incogni.com/" },
-      { name: ".xyz", src: "/sponsors/image16.png", href: "https://gen.xyz" },
-      { name: "Nexos.ai", src: "/sponsors/image1.png", href: "https://nexos.ai" },
+      { name: "Incogni", src: "/sponsors/image11.webp", href: "https://incogni.com/" },
+      { name: ".xyz", src: "/sponsors/image16.webp", href: "https://gen.xyz" },
+      { name: "Nexos.ai", src: "/sponsors/image1.webp", href: "https://nexos.ai" },
     ],
   },
 ];
@@ -216,7 +216,7 @@ export const impactTimeline = [
     category: "Bootcamp",
     title: "Tech to Treasure Environmental Bootcamp",
     location: "Online and local sessions",
-    result: "Fifty students completed the first six-session technology bootcamp and built 10+ projects. A second bootcamp brought the total to 150 students and 35+ sustainability projects.",
+    result: "The first six-session technology bootcamp built 10+ projects. A second bootcamp brought the total to 3,000 students and 35+ sustainability projects.",
   },
   {
     date: "April 19, 2026",
@@ -254,6 +254,62 @@ export const impactTimeline = [
     result: "Students explored storage technologies, electronics, sensors, embedded systems, and guided device disassembly.",
   },
   {
+    date: "August 16, 2026",
+    category: "Workshop",
+    title: "Tech to Treasure Workshop",
+    location: "Fremont, CA",
+    result: "Around 40 students explored the inner workings of sound systems, servos, and LEDs in a hands-on look at the technology behind everyday devices.",
+  },
+  {
+    date: "August 30, 2026",
+    category: "Cleanup",
+    title: "Eco-Filament Community Cleanup",
+    location: "Site H, Hastings St",
+    result: "Around 30 volunteers put in more than 60 volunteer hours removing litter, with the plastic collected going to the Eco-Filament program.",
+  },
+  {
+    date: "September 2026",
+    category: "Outreach",
+    title: "Newark Days",
+    location: "Newark, CA",
+    result: "Presented Bin to Better at Newark Days, sharing how used tennis balls, plastic, and electronics get a second life.",
+  },
+  {
+    date: "October 2026",
+    category: "Donation",
+    title: "Eco-Filament Sensory Toy Donation",
+    location: "Local schools",
+    result: "About 100 sensory toys, 3D printed from filament made from recycled plastic bottles, were donated.",
+  },
+  {
+    date: "November 14, 2026",
+    category: "Workshop",
+    title: "Tech to Treasure Workshop",
+    location: "Fremont Main Library, Fremont, CA",
+    result: "Students explored the inside of PCs and learned how computer hardware like the CPU, RAM, and motherboard fits together.",
+  },
+  {
+    date: "November 2026",
+    category: "Workshop",
+    title: "Delhi Chapter Plastic Repurposing Workshop",
+    location: "Delhi, India",
+    result: "Our Delhi chapter led 160 sixth-grade students across five classes in turning discarded plastic into creative crafts.",
+  },
+  {
+    date: "October 2026",
+    category: "Award",
+    title: "UNA-USA East Bay Global Citizen Award",
+    location: "United Nations Association of the USA, East Bay Chapter",
+    result: "First high school nonprofit to receive the award, selected from more than 800 nonprofits across its 21-year history.",
+  },
+  {
+    date: "October 2026",
+    category: "Award",
+    title: "Letter of Recognition from the White House",
+    location: "The White House",
+    result: "Recognition for Bin to Better's work and commitment to making a difference in our communities.",
+  },
+  {
     date: "2026",
     category: "Award",
     title: "CRRA Outstanding School Recycling Program Award",
@@ -269,14 +325,20 @@ export const impactTimeline = [
  * the homepage should be able to see which programme has something coming up
  * and what they could contribute to.
  *
- * `when` is deliberately a free-text string rather than a date. Neither of
- * these has a confirmed public date — the hackathon's is genuinely undecided,
- * and the cleanup's has not been announced — and inventing one to make the
- * section look finished is the one thing this section must not do. Replace the
- * string with a real date the moment there is one; nothing else has to change.
+ * These are the programmes' recurring events, not dated listings. Cleanups and
+ * workshops recur through the year, and each date goes out on the mailing list
+ * (and Instagram) once it is set — so `when` says where the next date appears
+ * rather than promising it is "soon". "Date announced soon" sat here from
+ * August to December, which is the staleness this wording avoids.
  *
+ * `when` stays free text on purpose. When an event has a confirmed public
+ * date, put the date here; never invent one to make the section look finished.
  * An event with a real date should move to `impactTimeline` once it has
  * happened, so the history below stays the record of what actually took place.
+ *
+ * The Tech to Treasure Hackathon is no longer listed: its announced date has
+ * passed and no outcome has been published, so it is neither upcoming nor
+ * something the timeline can record yet.
  */
 export const upcomingEvents: {
   branch: string;
@@ -288,18 +350,18 @@ export const upcomingEvents: {
   {
     branch: "Eco-Filament",
     title: "Community Cleanup",
-    when: "Date announced soon",
+    when: "Next date via the mailing list",
     location: "Fremont, CA",
     detail:
       "A few hours of collecting litter from a local park or creek. Volunteers of any age are welcome; supplies are provided.",
   },
   {
     branch: "Tech to Treasure",
-    title: "Tech to Treasure Hackathon",
-    when: "Date to be confirmed",
-    location: "Tully Community Branch Library, San Jose, CA",
+    title: "Hands-On Tech Workshop",
+    when: "Next date via the mailing list",
+    location: "Fremont, CA",
     detail:
-      "An eight-hour environmental hackathon: teams build something that addresses a sustainability problem, with mentors on hand.",
+      "A free session where students take apart real devices to see how they work. Recent workshops covered LEDs, speakers, and servos, and the inside of a PC.",
   },
 ];
 
@@ -311,7 +373,7 @@ export const upcomingEvents: {
  * quietly fell months behind the timeline. It now reads from here, so adding an
  * entry to `impactTimeline` is the only step.
  *
- * Awards are excluded: the homepage already gives the CRRA award its own card
+ * Awards are excluded: the homepage already gives the latest award its own card
  * beside this list, and repeating it there wastes one of the slots.
  */
 export function recentImpact(count = 6) {
@@ -323,19 +385,3 @@ export function recentImpact(count = 6) {
   if (count <= 0) return [];
   return past.slice(-count).reverse();
 }
-
-// Legacy list kept for backwards compat
-export const events: { title: string; date?: string; description: string }[] = [
-  {
-    title: "Tech to Treasure Hackathon",
-    date: "Undecided",
-    description:
-      "Tech to Treasure Hackathon is an environmental hackathon powered by Bin to Better, where builders turn ideas into impact in 8 hours. From AI agents to data-driven platforms, participants work together to tackle sustainability challenges using technology. Through hands-on mentorship, workshops led by industry engineers, and real startup-level tools, join us as we build what's next!",
-  },
-  {
-    title: "Tech to Treasure Workshop",
-    date: "March 1, 2026",
-    description:
-      "A hands-on stations workshop for kids to touch parts, see how things work, and hear instructors explain each component. Patterson Ranch benches outside the red barn · 5298 Rancho Del Norte Dr, Fremont, CA 94555",
-  },
-];
