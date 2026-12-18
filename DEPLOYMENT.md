@@ -21,13 +21,13 @@ The site is a static export of a Next.js app, served by GitHub Pages at **https:
 3. **If the deploy job fails**, the `notify-failure` job opens an issue titled "Production deployment failed (main)", labelled `incident` and `deployment`. If one is already open, it comments on that issue instead.
 4. **Post-deploy smoke test.** When the deploy workflow succeeds, `post-deploy-smoke.yml` runs against the live site. See below.
 
-Deploys share the `pages` concurrency group and are never cancelled midway. If two merges land close together, they deploy in order.
+Deploys share the `pages` concurrency group with `cancel-in-progress: false`, so a running deploy is never cancelled midway. That is not a queue, though: the group holds one running and one pending run, and a newer run replaces the pending one. If several merges land close together, the running deploy finishes and then only the latest pending run deploys; intermediate merges may never deploy on their own, but the final state of `main` always does.
 
 ## Post-deploy smoke test
 
 `post-deploy-smoke.yml` runs after every successful deploy, daily at 05:17 UTC as an uptime check, and on demand from the Actions tab. A manual run can be pointed at a different URL. It:
 
-- Reads the custom domain from the GitHub Pages API and **fails if `public/CNAME` doesn't match it**. A wrong CNAME would build the site for the wrong host.
+- Reads the custom domain from the GitHub Pages API and **fails if `public/CNAME` doesn't match it**. This is a configuration drift check: `public/CNAME` tells GitHub Pages which host to serve, but it does not set the origin the build writes into canonical, Open Graph and sitemap URLs. That comes from `NEXT_PUBLIC_SITE_URL` or `PRODUCTION_URL` in `content/site.ts`.
 - Probes the site over HTTPS for up to 20 minutes, which allows for certificate provisioning.
 - Fails if the page still carries the Free For Charity template's default title.
 - Fetches `sitemap.xml` and checks that every listed URL returns 200.
@@ -65,6 +65,7 @@ NEXT_PUBLIC_SITE_URL=https://example.test pnpm build
 ## Custom domain
 
 - `public/CNAME` contains `bintobetter.org`. Don't delete or edit it unless the Pages custom domain is changing too; the smoke test fails on any mismatch.
+- Changing the production domain means changing three things together: the Pages custom domain, `public/CNAME`, and `PRODUCTION_URL` in `content/site.ts`. Updating only the first two leaves canonical and sitemap URLs pointing at the old domain.
 - The domain binding and HTTPS are set under **Settings → Pages**. DNS for `bintobetter.org` is managed outside this repository.
 - `trailingSlash: true` makes every route an `index.html` in its own folder (`/partners/` → `out/partners/index.html`). That is what Pages expects.
 - Old URLs are kept alive by redirect stubs in `public/`: `/workshop/` → `/tech-to-treasure/`, `/privacy/` → `/privacy-policy/`, `/mailing-list/` → `/get-involved/#ways`. Pages can't do server redirects, so these are meta-refresh pages.
@@ -77,13 +78,13 @@ NEXT_PUBLIC_SITE_URL=https://example.test pnpm build
 git revert <bad-commit-sha>        # or: git revert -m 1 <merge-commit-sha>
 ```
 
-Open a PR with the revert. Merging it redeploys the previous state. **Run workflow** on "Deploy to GitHub Pages" (`workflow_dispatch`) rebuilds whatever is currently on `main`. Use it to retry a deploy that failed for a transient reason, not to roll back.
+Open a PR with the revert. Merging it redeploys the previous state. **Run workflow** on "Deploy to GitHub Pages" (`workflow_dispatch`) rebuilds the branch or tag you select in the dialog. The workflow does not force `main`, so select `main` explicitly when retrying a production deploy. Use it to retry a deploy that failed for a transient reason, not to roll back.
 
 ## Troubleshooting
 
 | Symptom | Where to look |
 |---|---|
-| Deploy failed | The open `incident` issue links to the run. Usually lint, test or build. Reproduce with `pnpm lint && pnpm test && pnpm build`. |
+| Deploy failed | The open `incident` issue links to the run; start from the step that failed. `deploy.yml` itself runs no lint or tests (those are separate PR checks), so a failure is in install, build, artifact upload, the Pages publish, or the post-deploy URL check. If it failed at publish or the URL check, the new site may already be live. Reproduce a build failure locally with `pnpm build`. |
 | Smoke failed on CNAME mismatch | Compare `public/CNAME` with Settings → Pages → Custom domain. |
 | Smoke failed on a sitemap route | A route in `app/sitemap.ts` doesn't exist in `out/`, or the page was removed without updating the sitemap. `__tests__/seo.test.ts` normally catches this first. |
 | Page loads but images are missing | Check that the path in `content/` matches the file name in `public/` exactly, including case and spaces. Linux hosting is case-sensitive even if your machine isn't. |
