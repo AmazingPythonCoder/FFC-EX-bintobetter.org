@@ -9,6 +9,7 @@ import Link from "next/link";
 import { PhotoGrid } from "@/components/ui/PhotoGrid";
 import { Nav } from "@/components/layout/Nav";
 import { Footer } from "@/components/layout/Footer";
+import { BackToTop } from "@/components/ui/BackToTop";
 import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { EmailActions } from "@/components/ui/EmailActions";
@@ -334,6 +335,7 @@ export default function BounceBackPage() {
         </Reveal>
       </Section>
 
+      <BackToTop />
       </main>
 
 

@@ -4,6 +4,7 @@ import { breadcrumbSchema } from "@/content/structured-data";
 import Image from "next/image";
 import { Nav } from "@/components/layout/Nav";
 import { Footer } from "@/components/layout/Footer";
+import { BackToTop } from "@/components/ui/BackToTop";
 import { Section } from "@/components/ui/Section";
 import { Button } from "@/components/ui/Button";
 import { CopyEmail } from "@/components/ui/CopyEmail";
@@ -279,6 +280,7 @@ export default function Partners() {
         </div>
       </Section>
 
+      <BackToTop />
       </main>
 
 
