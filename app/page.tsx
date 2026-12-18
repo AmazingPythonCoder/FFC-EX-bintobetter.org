@@ -437,11 +437,13 @@ export default function Home() {
             align="left"
           />
         </Reveal>
+        {/* The slider draws its own card around the quote. It used to sit
+            inside a second bordered card here as well, which on a phone
+            spent 48px of a 327px column on nested padding and squeezed the
+            quote to about 210px wide. */}
         <Reveal delay={80}>
-          <div className="relative rounded-md border border-ink/10 bg-paper p-6 shadow-[0_1px_3px_rgba(0,0,0,0.04)] sm:p-8">
-            <div className="relative">
-              <TestimonialSlider items={testimonials} />
-            </div>
+          <div className="max-w-4xl">
+            <TestimonialSlider items={testimonials} />
           </div>
         </Reveal>
       </Section>
