@@ -575,9 +575,9 @@ export default function TechToTreasurePage() {
                     </p>
                   </div>
 
-                  <h4 className="font-mono text-xs font-medium uppercase tracking-[0.12em] text-sage mb-3">
+                  <h3 className="font-mono text-xs font-medium uppercase tracking-[0.12em] text-sage mb-3">
                     What students walked away with
-                  </h4>
+                  </h3>
                   <ul className="mb-8 grid gap-x-8 gap-y-2 sm:grid-cols-2">
                     {w.takeaways.map((takeaway) => (
                       <li key={takeaway} className="flex items-start gap-2.5 text-sm text-paper/75">
@@ -610,15 +610,15 @@ export default function TechToTreasurePage() {
 
                   {w.stations.length ? (
                   <>
-                  <h4 className="font-mono text-xs font-medium uppercase tracking-[0.12em] text-sage mb-4">
+                  <h3 className="font-mono text-xs font-medium uppercase tracking-[0.12em] text-sage mb-4">
                     Stations &amp; Activities
-                  </h4>
+                  </h3>
                   <div className="grid md:grid-cols-3 gap-6">
                     {w.stations.map((station) => (
                       <div key={station.name} className="border border-paper/15 bg-canvas p-5">
-                        <h5 className="font-semibold text-paper mb-3 text-sm">
+                        <h4 className="font-semibold text-paper mb-3 text-sm">
                           {station.name}
-                        </h5>
+                        </h4>
                         <ul className="list-disc ml-4 text-sm text-paper/60 space-y-1 mb-3">
                           {station.components.map((c) => (
                             <li key={c}>{c}</li>
@@ -670,9 +670,9 @@ export default function TechToTreasurePage() {
         <Reveal delay={120}>
           <div className="mt-10">
             <div className="mb-4 flex items-baseline justify-between gap-4">
-              <h4 className="font-mono text-xs font-medium uppercase tracking-[0.12em] text-sage">
+              <h3 className="font-mono text-xs font-medium uppercase tracking-[0.12em] text-sage">
                 Workshop &amp; Impact Photos
-              </h4>
+              </h3>
               <a
                 href={WORKSHOP_ALBUM}
                 target="_blank"
