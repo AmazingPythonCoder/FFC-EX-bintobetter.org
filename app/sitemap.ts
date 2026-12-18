@@ -34,6 +34,13 @@ const PRIORITY: Record<string, number> = {
   "/eco-filament": 0.8,
   "/get-involved": 0.8,
   "/partners": 0.7,
+  // Each of these is the page someone lands on for a specific search: the
+  // award or press coverage by name, how to start a chapter, how to give.
+  // Left at the 0.6 default they ranked alongside the team roster, which is
+  // not what anyone searches for first.
+  "/achievements": 0.7,
+  "/chapter": 0.7,
+  "/donate": 0.7,
   "/privacy-policy": 0.3,
   "/terms-of-service": 0.3,
 };
@@ -64,8 +71,12 @@ const CHANGE_FREQUENCY: Record<string, MetadataRoute.Sitemap[number]["changeFreq
   "/bounce-back": "weekly",
   "/tech-to-treasure": "weekly",
   "/eco-filament": "monthly",
-  "/officers-and-team": "yearly",
-  "/achievements": "yearly",
+  // The roster changed in August, September, November and December 2026 as
+  // officer roles were filled; "yearly" told crawlers not to look.
+  "/officers-and-team": "monthly",
+  // Not yearly: 2026 alone brought the CRRA award, the UNA-USA Global Citizen
+  // Award, a White House letter, and NBC Bay Area coverage.
+  "/achievements": "monthly",
   "/privacy-policy": "yearly",
   "/terms-of-service": "yearly",
 };

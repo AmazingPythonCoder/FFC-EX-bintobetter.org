@@ -1,7 +1,14 @@
 {
-  "name": "b2bsite",
+  "name": "ffc-ex-bintobetter.org",
   "version": "0.1.0",
   "private": true,
+  "description": "Website for Bin to Better (bintobetter.org): student-led reuse programs for tennis balls, electronics, and plastics. Next.js static export deployed to GitHub Pages.",
+  "homepage": "https://bintobetter.org",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/FreeForCharity/FFC-EX-bintobetter.org.git"
+  },
+  "license": "Apache-2.0",
   "packageManager": "pnpm@10.34.5",
   "scripts": {
     "audit:high": "pnpm audit --prod --audit-level high",

@@ -11,8 +11,9 @@ import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Reveal } from "@/components/motion/Reveal";
 import { DiscordButton } from "@/components/ui/DiscordButton";
-import Image from "next/image";
+import { PhotoGrid } from "@/components/ui/PhotoGrid";
 import { pageMetadata } from "@/content/site";
+import { impactTimeline } from "@/content/events";
 
 const cleanupPhotos = [
   { src: "/cleanups/check-in.webp", alt: "Volunteers signing in at the cleanup check-in table" },
@@ -23,14 +24,26 @@ const cleanupPhotos = [
   { src: "/cleanups/full-bag.webp", alt: "A volunteer carrying a full bag of collected litter down the path" },
 ];
 
+// Eco-Filament's record, read straight from the impact timeline rather than
+// restated here, so a new cleanup or toy drop-off added there shows up on this
+// page with no second edit. Cleanups are Eco-Filament's events (they are where
+// its plastic comes from, and the homepage lists them under this branch); the
+// toy drop-offs are the entries that name the programme. Newest first.
+const ecoFilamentRecord = impactTimeline
+  .filter(
+    (entry) =>
+      entry.category === "Cleanup" || entry.title.includes("Eco-Filament")
+  )
+  .reverse();
+
 export const metadata: Metadata = pageMetadata({
   route: "/eco-filament",
-  title: "Eco-Filament: Plastic Waste into 3D Filament",
+  title: "Eco-Filament: Plastic to 3D-Printed Sensory Toys",
   description:
-    "Turning cleaned, sorted plastic waste into 3D printer filament for tools and sensory toys, with Bay Area park and creek cleanups that volunteers can join.",
+    "Cleaned, sorted plastic waste becomes 3D printer filament for sensory toys and tools donated to students with sensory needs. Join a Bay Area park or creek cleanup.",
   image: "/og/eco-filament.jpg",
   imageAlt:
-    "Volunteers bagging litter collected along a creek at a Bin to Better cleanup",
+    "Two cleanup volunteers with a litter grabber and collection bags in a grassy field",
 });
 
 export default function EcoFilamentPage() {
@@ -45,10 +58,10 @@ export default function EcoFilamentPage() {
           programServiceSchema({
             name: "Eco-Filament: plastic waste into 3D printer filament",
             description:
-              "Suitable plastic waste collected at community cleanups and drop-offs, processed into 3D printer filament, and printed into tools and toys that are donated.",
+              "Suitable plastic waste collected at community cleanups and drop-offs, processed into 3D printer filament, and printed into sensory toys and tools that are donated to students with sensory needs.",
             route: "/eco-filament",
             serviceType: "Plastic recycling and 3D printing",
-            audience: "Community groups, schools, and volunteers",
+            audience: "Students with sensory needs, schools, community groups, and volunteers",
           }),
         ]}
       />
@@ -60,6 +73,7 @@ export default function EcoFilamentPage() {
             eyebrow="Project Spotlight"
             title="Eco-Filament"
             as="h1"
+            standalone
             subtitle="Repurposing plastic waste into 3D printer filament for tools and toys."
             align="left"
             tone="dark"
@@ -104,6 +118,27 @@ export default function EcoFilamentPage() {
                 Join Discord, 13+
               </DiscordButton>
             </div>
+
+            {/* In-copy links to the sibling programmes and to chapters, with
+                link text that names what is on the other end. This page had no
+                route to either, so a visitor (or crawler) arriving here from a
+                plastic-recycling search reached the rest of the site only
+                through the nav. */}
+            <p className="mt-8 text-sm leading-relaxed text-ink/65">
+              Eco-Filament is one of three Bin to Better programs, alongside{" "}
+              <Link href="/bounce-back" className="text-ink underline underline-offset-4 hover:text-sage focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink">
+                Bounce Back tennis-ball reuse for classrooms
+              </Link>{" "}
+              and{" "}
+              <Link href="/tech-to-treasure" className="text-ink underline underline-offset-4 hover:text-sage focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink">
+                Tech to Treasure e-waste workshops
+              </Link>
+              . Want to run cleanups where you live?{" "}
+              <Link href="/chapter" className="text-ink underline underline-offset-4 hover:text-sage focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink">
+                Start a Bin to Better chapter
+              </Link>
+              .
+            </p>
           </div>
         </Reveal>
       </Section>
@@ -112,31 +147,81 @@ export default function EcoFilamentPage() {
         <Reveal>
           <SectionHeading
             eyebrow="Process"
-            title="How Eco-Filament Works"
+            /* Non-breaking hyphen (U+2011): at 375px the heading otherwise
+               breaks inside the programme's name, "How Eco- / Filament Works". */
+            title="How Eco‑Filament Works"
             align="left"
             tone="dark"
           />
         </Reveal>
-        <div className="mt-6 grid gap-3 sm:grid-cols-4">
-          {["Collect Safely", "Sort and Clean", "Test Material", "Print Tools"].map((step, i) => (
-            <Reveal key={step} delay={i * 60}>
-              <div className="border border-paper/15 p-5">
-                <p className="font-mono text-xs font-medium tabular-nums text-court">
-                  {String(i + 1).padStart(2, "0")}
-                </p>
-                <h2 className="mt-3 font-display text-xl font-bold text-paper">
+        {/* Four steps in order, so an ordered list in one frame with hairline
+            dividers, a 2×2 block on phones and a single row from `sm`. They
+            were four loose boxes stacked full width on a phone, over 400px
+            for four two-word titles, with nothing to say they were a sequence.
+            The court rule after each number points on to the next step. */}
+        <Reveal delay={60}>
+          <ol className="mt-6 grid grid-cols-2 gap-px overflow-hidden rounded-md border border-paper/15 bg-paper/15 sm:grid-cols-4">
+            {["Collect Safely", "Sort and Clean", "Test Material", "Print Tools"].map((step, i, all) => (
+              <li key={step} className="flex flex-col bg-canvas p-5 sm:p-6">
+                <div className="flex items-center gap-3" aria-hidden="true">
+                  <span className="font-mono text-xs font-medium tabular-nums text-court">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  {i < all.length - 1 ? (
+                    <span className="h-px flex-1 bg-gradient-to-r from-court/50 to-transparent" />
+                  ) : null}
+                </div>
+                <h3 className="mt-4 font-display text-lg font-bold leading-snug text-paper sm:text-xl">
                   {step}
-                </h2>
-              </div>
-            </Reveal>
-          ))}
-        </div>
+                </h3>
+              </li>
+            ))}
+          </ol>
+        </Reveal>
         <Reveal delay={220}>
           <p className="mt-6 max-w-3xl text-sm leading-relaxed text-paper/60">
             Cleanup work can involve sharp litter, heat, and machinery.
             Participants follow event-specific safety instructions, PPE
             guidance, and adult-supervision requirements.
           </p>
+        </Reveal>
+      </Section>
+
+      {/* Track record — what the programme has actually done, from the timeline. */}
+      <Section className="bg-paper">
+        <Reveal>
+          <SectionHeading
+            eyebrow="Track Record"
+            title="Cleanups and Toy Donations"
+            subtitle="Cleanups and toy drop-offs from our impact record, newest first. The toys are 3D printed from filament made from recycled plastic bottles, for students with sensory needs."
+            align="left"
+            tone="light"
+          />
+        </Reveal>
+        {/* One Reveal around the whole list: Reveal renders a <div>, which
+            is not allowed as a direct child of <ol>. */}
+        <Reveal delay={80}>
+          <ol className="grid gap-4 md:grid-cols-2">
+            {ecoFilamentRecord.map((entry) => (
+              <li
+                key={`${entry.date}-${entry.title}`}
+                className="border border-ink/10 p-5"
+              >
+                <p className="font-mono text-xs font-medium uppercase tracking-[0.12em] text-sage">
+                  {entry.category} &middot; {entry.date}
+                </p>
+                <h3 className="mt-2 font-display text-xl font-bold leading-snug text-ink">
+                  {entry.title}
+                </h3>
+                <p className="mt-1 font-mono text-xs text-ink/50">
+                  {entry.location}
+                </p>
+                <p className="mt-3 text-sm leading-relaxed text-ink/70">
+                  {entry.result}
+                </p>
+              </li>
+            ))}
+          </ol>
         </Reveal>
       </Section>
 
@@ -152,23 +237,7 @@ export default function EcoFilamentPage() {
           />
         </Reveal>
         <Reveal delay={100}>
-          <div className="grid grid-cols-2 gap-4 sm:grid-cols-3">
-            {cleanupPhotos.map((photo) => (
-              <div
-                key={photo.src}
-                className="aspect-[3/4] overflow-hidden border border-paper/15"
-              >
-                <Image
-                  src={photo.src}
-                  alt={photo.alt}
-                  width={900}
-                  height={1200}
-                  sizes="(min-width: 640px) 33vw, 50vw"
-                  className="h-full w-full object-cover"
-                />
-              </div>
-            ))}
-          </div>
+          <PhotoGrid photos={cleanupPhotos} aspect="portrait" tone="dark" />
         </Reveal>
       </Section>
 

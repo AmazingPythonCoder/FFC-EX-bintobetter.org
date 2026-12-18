@@ -64,6 +64,20 @@ describe("FormGate", () => {
     );
   });
 
+  // The under-13 button is removed by its own click. Without a new focus
+  // target, focus drops to <body>, outside the modal.
+  it("moves focus to the guardian heading when the dialog switches step", () => {
+    const { trigger } = setup();
+    fireEvent.click(trigger);
+    const under = screen.getByRole("button", {
+      name: new RegExp(`under ${MIN_UNSUPERVISED_AGE}`, "i"),
+    });
+    under.focus();
+    fireEvent.click(under);
+
+    expect(screen.getByRole("heading", { name: /parent or guardian/i })).toHaveFocus();
+  });
+
   it("keeps the raw href so the link still works without JavaScript", () => {
     const { trigger } = setup();
     expect(trigger).toHaveAttribute("href", FORM);

@@ -13,6 +13,15 @@ interface CursorSpotlightProps {
 /**
  * Pointer-following radial glow overlay. Mount inside a `relative` parent.
  * Disabled on touch-only devices and when prefers-reduced-motion is set.
+ *
+ * The glow is absolutely positioned, so it covers its containing block (the
+ * nearest positioned ancestor), not necessarily its DOM parent. On the
+ * homepage those differ: <Section> wraps its children in a centred,
+ * max-width column, so the parent is that column while the glow spans the
+ * whole hero. Listening on the parent meant the glow only reacted inside the
+ * column, and measuring from the parent offset it sideways by the column's
+ * margin. Both now use the glow's own box: events come from its containing
+ * block, and coordinates are measured from the glow itself.
  */
 export function CursorSpotlight({
   radius = 320,
@@ -28,14 +37,16 @@ export function CursorSpotlight({
     if (reduced || !hover) return;
 
     const el = ref.current;
-    const parent = el?.parentElement;
+    // offsetParent is the containing block the glow is laid out against. Fall
+    // back to the DOM parent if it is somehow unpositioned.
+    const parent = (el?.offsetParent as HTMLElement | null) ?? el?.parentElement;
     if (!el || !parent) return;
 
     let raf = 0;
     let active = false;
 
     const onMove = (e: PointerEvent) => {
-      const rect = parent.getBoundingClientRect();
+      const rect = el.getBoundingClientRect();
       const x = e.clientX - rect.left;
       const y = e.clientY - rect.top;
       cancelAnimationFrame(raf);
@@ -76,7 +87,7 @@ export function CursorSpotlight({
       style={{
         opacity: 0,
         transition: "opacity 350ms var(--ease-out-soft)",
-        background: `radial-gradient(${radius}px circle at var(--mx, 50%) var(--my, 50%), color-mix(in oklab, ${color} 16%, transparent), transparent 70%)`,
+        background: `radial-gradient(${radius}px circle at var(--mx, 50%) var(--my, 50%), color-mix(in oklab, ${color} 22%, transparent), transparent 70%)`,
       }}
     />
   );
