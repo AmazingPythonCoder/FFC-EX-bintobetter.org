@@ -1,6 +1,6 @@
 export const stats: { value: string; label: string }[] = [
   { value: "80,000+", label: "Items Repurposed" },
-  { value: "26", label: "Chapters Internationally" },
+  { value: "26", label: "Chapters Across 8 Countries" },
 ];
 
 export const programsPreview: {

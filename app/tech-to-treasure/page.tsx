@@ -480,16 +480,19 @@ export default function TechToTreasurePage() {
       <Section className="bg-paper">
         <Reveal>
           <SectionHeading
-            eyebrow="Environmental Bootcamp"
-            title="2 Bootcamps. 35+ Projects. Real Impact."
+            eyebrow="Bootcamps and Workshops"
+            title={`2 Bootcamps. ${workshops.length} In-Person Workshops. Real Impact.`}
             align="left"
             tone="light"
           />
         </Reveal>
 
         <Reveal delay={80}>
-          <div className="mb-8 grid grid-cols-3 gap-4 max-w-xl">
-            {bootcampStats.map((s) => (
+          <div className="mb-8 grid grid-cols-2 gap-4 max-w-2xl sm:grid-cols-4">
+            {[
+              ...bootcampStats,
+              { value: String(workshops.length), label: "In-person workshops" },
+            ].map((s) => (
               <div key={s.label} className="border border-ink/10 p-5">
                 <div className="font-display text-3xl font-bold text-ink sm:text-4xl">
                   {s.value}
@@ -509,6 +512,12 @@ export default function TechToTreasurePage() {
               bringing 3,000 students together to build real-world sustainability
               projects, with consistent attendance and mentorship across six
               sessions each.
+            </p>
+            <p>
+              Alongside the bootcamps, we have hosted {workshops.length}{" "}
+              in-person workshops in Fremont, where students take apart real
+              computers, printers, and electronics to see how they work. Each
+              one is described below.
             </p>
           </div>
         </Reveal>
