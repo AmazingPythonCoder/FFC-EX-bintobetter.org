@@ -26,7 +26,7 @@ import {
   techToTreasureFaqSchema,
 } from "@/content/tech-to-treasure-faq";
 import { bounceBackFaq, bounceBackFaqSchema } from "@/content/bounce-back-faq";
-import { about } from "@/content/about";
+import { teamGroups } from "@/content/team";
 
 /**
  * `content/site.ts` resolves its origin from NEXT_PUBLIC_SITE_URL at import
@@ -250,10 +250,19 @@ describe("seo", () => {
     expect(crumb.itemListElement[0].item).toBe(`${site.url}/`);
   });
 
-  it("names the co-founders listed on the About page", () => {
+  it("names the founders listed on the team page", () => {
     const names = organizationSchema.founder.map((f) => f.name);
     expect(names.length).toBeGreaterThan(0);
-    expect(names).toEqual(about.founders.map((f) => f.name));
+    for (const name of names) {
+      expect(
+        teamGroups.some((g) =>
+          g.members.some(
+            (m) => m.name === name && /founder|founding/i.test(m.role)
+          )
+        ),
+        name
+      ).toBe(true);
+    }
   });
 
   it("lists every award as its own value", () => {
