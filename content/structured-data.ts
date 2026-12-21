@@ -1,5 +1,5 @@
 import { site, absoluteUrl } from "@/content/site";
-import { teamGroups } from "@/content/team";
+import { about } from "@/content/about";
 
 /**
  * Structured data (schema.org / JSON-LD) for the site.
@@ -19,13 +19,13 @@ import { teamGroups } from "@/content/team";
 export const ORG_ID = `${site.url}/#organization`;
 
 /**
- * The co-founders, read from the team roster rather than restated, so the
- * markup cannot name someone the Officers & Team page does not.
+ * The co-founders, read from the About page's founder list rather than
+ * restated, so the markup cannot name someone the About page does not.
  */
-const founders = teamGroups
-  .flatMap((group) => group.members)
-  .filter((member) => /co-founder/i.test(member.role))
-  .map((member) => ({ "@type": "Person" as const, name: member.name }));
+const founders = about.founders.map((founder) => ({
+  "@type": "Person" as const,
+  name: founder.name,
+}));
 
 export const organizationSchema = {
   "@context": "https://schema.org",
